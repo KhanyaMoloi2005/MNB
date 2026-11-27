@@ -16,5 +16,8 @@
     "astro": "^5.18.2",
     "lucide-static": "^0.555.0",
     "simple-icons": "^15.22.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
