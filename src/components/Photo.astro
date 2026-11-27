@@ -1,6 +1,7 @@
 ---
 /**
- * Responsive, optimised photo: AVIF + WebP sources with a JPEG fallback,
+ * Responsive, optimised photo: WebP sources with a JPEG fallback (AVIF omitted: it
+ * multiplies build time on Vercel's Hobby builders for little visual gain),
  * consistent compression, and lazy loading by default.
  */
 import { Picture } from 'astro:assets';
@@ -35,7 +36,7 @@ const finalWidths = usable.length ? usable : [src.width];
 <Picture
   src={src}
   alt={alt}
-  formats={['avif', 'webp']}
+  formats={['webp']}
   fallbackFormat="jpg"
   widths={finalWidths}
   sizes={sizes}
