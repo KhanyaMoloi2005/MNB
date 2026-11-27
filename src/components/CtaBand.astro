@@ -1,0 +1,113 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import bg from '../assets/photos/rebar-crew.jpg';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+}
+const {
+  eyebrow = 'Work with us',
+  title = 'Planning a project? Let’s talk about what you need.',
+  text = 'Contact MNB Projects for project enquiries, quotations and partnership opportunities. Tell us about your scope, location and timeline, and we will come back to you with a considered response.',
+} = Astro.props;
+---
+
+<section class="cta on-dark">
+  <div class="cta__bg" aria-hidden="true">
+    <Photo src={bg} alt="" widths={[640, 1024, 1600]} sizes="100vw" quality={55} />
+  </div>
+  <div class="container cta__inner">
+    <div class="cta__copy" data-reveal>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="cta__actions" data-reveal style="--d:1">
+      <a href="/contact/" class="btn">Request a Quotation <Icon name="arrow-right" /></a>
+      <a href="/contact/?service=partnership" class="btn btn--ghost-light">Partnership Enquiry</a>
+      <ul role="list" class="cta__points">
+        <li><span class="diamond"></span> Project enquiries</li>
+        <li><span class="diamond"></span> Quotations &amp; tenders</li>
+        <li><span class="diamond"></span> Supplier &amp; partner discussions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+    background: var(--navy-900);
+  }
+  .cta__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .cta__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+  .cta__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(10, 26, 48, 0.97) 0%, rgba(10, 26, 48, 0.9) 50%, rgba(10, 26, 48, 0.7) 100%);
+  }
+  .cta__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .cta__inner {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 5rem;
+    }
+  }
+  .cta__copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .cta h2 {
+    max-width: 20ch;
+  }
+  .cta .lead {
+    max-width: 60ch;
+  }
+  .cta__actions {
+    display: grid;
+    gap: 0.875rem;
+    padding-left: 0;
+  }
+  @media (min-width: 960px) {
+    .cta__actions {
+      padding-left: 3rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  }
+  .cta__points {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    font-size: var(--fs-sm);
+    color: var(--steel-300);
+  }
+  .cta__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .cta__points .diamond {
+    width: 6px;
+    height: 6px;
+  }
+</style>

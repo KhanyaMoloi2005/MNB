@@ -1,0 +1,577 @@
+---
+import Icon from './Icon.astro';
+import { site, mailLink } from '../config/site';
+import { services } from '../data/services';
+
+const endpoint = site.formEndpoint ?? '';
+const email = site.contact.email ?? '';
+
+const options = [
+  ...services.map((s) => ({ value: s.slug, label: s.title })),
+  { value: 'integrated', label: 'Multiple services / integrated package' },
+  { value: 'partnership', label: 'Partnership, supplier or tender enquiry' },
+  { value: 'other', label: 'Other' },
+];
+---
+
+<form class="cform" novalidate data-contact-form data-endpoint={endpoint} data-email={email} aria-describedby="form-intro">
+  <p id="form-intro" class="cform__intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+  {
+    !endpoint && (
+      <div class="cform__setup" role="note">
+        <Icon name="info" size={18} />
+        <p>
+          <strong>Online submission is being set up.</strong> You can complete the form now. It will tell you clearly
+          that your enquiry has not been sent yet, and give you a copy of your message to send another way.
+        </p>
+      </div>
+    )
+  }
+
+  <div class="cform__summary" data-error-summary tabindex="-1" hidden>
+    <p><strong>Please correct the following:</strong></p>
+    <ul></ul>
+  </div>
+
+  <div class="cform__grid">
+    <div class="field">
+      <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-name" name="fullName" type="text" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="f-name-err" />
+      <p class="field__error" id="f-name-err" data-error></p>
+    </div>
+
+    <div class="field">
+      <label for="f-company">Company name</label>
+      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" />
+    </div>
+
+    <div class="field">
+      <label for="f-email">Email address <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="f-email-err" />
+      <p class="field__error" id="f-email-err" data-error></p>
+    </div>
+
+    <div class="field">
+      <label for="f-phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="e.g. 082 123 4567" maxlength="25" aria-describedby="f-phone-err" />
+      <p class="field__error" id="f-phone-err" data-error></p>
+    </div>
+
+    <div class="field">
+      <label for="f-service">Service required <span class="req" aria-hidden="true">*</span></label>
+      <div class="select">
+        <select id="f-service" name="service" required aria-describedby="f-service-err">
+          <option value="">Select a service…</option>
+          {options.map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} />
+      </div>
+      <p class="field__error" id="f-service-err" data-error></p>
+    </div>
+
+    <div class="field">
+      <label for="f-location">Project location</label>
+      <input id="f-location" name="location" type="text" maxlength="160" placeholder="Town / province" />
+    </div>
+
+    <div class="field field--full">
+      <label for="f-message">Project details / message <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="f-message" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="f-message-hint f-message-err" placeholder="Describe the scope, quantities, equipment required, timelines and any site requirements."></textarea>
+      <p class="field__hint" id="f-message-hint">Include scope, quantities, timeline and site location where possible.</p>
+      <p class="field__error" id="f-message-err" data-error></p>
+    </div>
+
+    <div class="field field--full field--check">
+      <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" />
+      <label for="f-consent">
+        I consent to MNB Projects using the information provided to respond to my enquiry, as described in the
+        <a href="/privacy/">privacy notice</a>. <span class="req" aria-hidden="true">*</span>
+      </label>
+      <p class="field__error" id="f-consent-err" data-error></p>
+    </div>
+
+    <!-- Honeypot (spam trap): hidden from people, filled in by bots -->
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">Website</label>
+      <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="cform__actions">
+    <button type="submit" class="btn" data-submit>
+      <span data-submit-label>Submit Enquiry</span>
+      <Icon name="send" />
+    </button>
+  </div>
+
+  <div class="cform__status" data-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+</form>
+
+<template id="tpl-success">
+  <div class="status status--success">
+    <Icon name="circle-check" size={24} />
+    <div>
+      <h3>Thank you, your enquiry has been sent.</h3>
+      <p>We have received your message and will be in touch using the details you provided.</p>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-error">
+  <div class="status status--error">
+    <Icon name="alert-circle" size={24} />
+    <div>
+      <h3>Your enquiry could not be sent.</h3>
+      <p>
+        Something went wrong while sending your message. Your details are still in the form, so please try again
+        shortly{email ? ' or email us directly' : ''}.
+      </p>
+      {email && <a class="link-arrow" href={mailLink()!} data-mailto>Email us instead <Icon name="arrow-right" /></a>}
+    </div>
+  </div>
+</template>
+
+<template id="tpl-offline">
+  <div class="status status--notice">
+    <Icon name="info" size={24} />
+    <div>
+      <h3>Your enquiry has not been sent.</h3>
+      <p>
+        Your details are valid, but online enquiries are not connected to an email service yet, so this message has
+        <strong>not</strong> reached MNB Projects. Copy your enquiry below and send it through another channel once
+        contact details are published.
+      </p>
+      <div class="status__actions">
+        <button type="button" class="btn btn--outline" data-copy>
+          <span data-copy-label>Copy enquiry text</span>
+        </button>
+        {email && <a class="btn btn--dark" href="#" data-mailto>Open in email app</a>}
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+  .cform {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .cform__intro {
+    font-size: var(--fs-sm);
+    color: var(--steel-600);
+  }
+  .cform__setup {
+    display: flex;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    background: #eef3fc;
+    border-left: 3px solid var(--blue-600);
+    font-size: 0.9rem;
+    color: var(--steel-700);
+  }
+  .cform__setup :global(svg) {
+    flex: none;
+    color: var(--blue-600);
+    margin-top: 0.2rem;
+  }
+  .cform__summary {
+    padding: 1rem 1.25rem;
+    border: 1px solid #f3c1bd;
+    border-left: 3px solid var(--danger);
+    background: #fdf3f2;
+    color: var(--danger);
+    font-size: 0.9375rem;
+  }
+  .cform__summary ul {
+    margin-top: 0.4rem;
+    padding-left: 1.2rem;
+  }
+  .cform__summary a {
+    text-decoration: underline;
+  }
+  .cform__grid {
+    display: grid;
+    gap: 1.5rem 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .cform__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+  .req {
+    color: var(--red-600);
+  }
+  .field input[type='text'],
+  .field input[type='email'],
+  .field input[type='tel'],
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    background: var(--white);
+    border: 1px solid var(--steel-300);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 160px;
+    line-height: 1.55;
+  }
+  .field ::placeholder {
+    color: var(--steel-400);
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--steel-500);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--navy-800);
+    box-shadow: 0 0 0 3px rgba(30, 75, 160, 0.18);
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--danger) !important;
+    background: #fffafa;
+  }
+  .select {
+    position: relative;
+  }
+  .select :global(svg) {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--steel-500);
+    pointer-events: none;
+  }
+  .select select {
+    padding-right: 2.75rem;
+  }
+  .field__hint {
+    font-size: 0.8125rem;
+    color: var(--steel-500);
+  }
+  .field__error {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--danger);
+  }
+  .field__error:empty {
+    display: none;
+  }
+  .field--check {
+    grid-template-columns: auto 1fr;
+    column-gap: 0.85rem;
+    align-items: start;
+  }
+  .field--check input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.15rem;
+    accent-color: var(--navy-900);
+  }
+  .field--check label {
+    font-weight: 400;
+    color: var(--steel-700);
+    line-height: 1.55;
+  }
+  .field--check label a {
+    text-decoration: underline;
+    color: var(--navy-900);
+  }
+  .field--check .field__error {
+    grid-column: 2;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cform__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cform__actions .btn[disabled] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  .cform__status:focus {
+    outline: none;
+  }
+  .cform :global(.status) {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid;
+  }
+  .cform :global(.status > svg) {
+    flex: none;
+  }
+  .cform :global(.status h3) {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+  .cform :global(.status p) {
+    font-size: 0.9375rem;
+    color: var(--steel-700);
+  }
+  .cform :global(.status--success) {
+    border-color: #b7dfc6;
+    background: #f1faf4;
+  }
+  .cform :global(.status--success > svg) {
+    color: var(--success);
+  }
+  .cform :global(.status--error) {
+    border-color: #f3c1bd;
+    background: #fdf3f2;
+  }
+  .cform :global(.status--error > svg) {
+    color: var(--danger);
+  }
+  .cform :global(.status--notice) {
+    border-color: #f0d9a8;
+    background: #fdf8ec;
+  }
+  .cform :global(.status--notice > svg) {
+    color: #a86a00;
+  }
+  .cform :global(.status__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .cform :global(.status .link-arrow) {
+    margin-top: 0.75rem;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const endpoint = form.dataset.endpoint || '';
+    const email = form.dataset.email || '';
+    const statusEl = form.querySelector<HTMLElement>('[data-status]')!;
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const serviceSelect = form.querySelector<HTMLSelectElement>('#f-service')!;
+
+    // Pre-select a service from ?service=slug
+    const requested = new URLSearchParams(location.search).get('service');
+    if (requested && [...serviceSelect.options].some((o) => o.value === requested)) {
+      serviceSelect.value = requested;
+    }
+
+    type Rule = { el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement; label: string; check: (v: string) => string };
+    const get = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
+
+    const rules: Rule[] = [
+      {
+        el: get<HTMLInputElement>('#f-name'),
+        label: 'Full name',
+        check: (v) => (!v ? 'Please enter your full name.' : v.length < 2 ? 'Please enter your full name.' : ''),
+      },
+      {
+        el: get<HTMLInputElement>('#f-email'),
+        label: 'Email address',
+        check: (v) =>
+          !v
+            ? 'Please enter your email address.'
+            : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+              ? ''
+              : 'Please enter a valid email address, e.g. name@company.co.za.',
+      },
+      {
+        el: get<HTMLInputElement>('#f-phone'),
+        label: 'Contact number',
+        check: (v) => {
+          if (!v) return 'Please enter a contact number.';
+          if (!/^[+\d][\d\s()-]*$/.test(v)) return 'Use digits only, optionally starting with +.';
+          const digits = v.replace(/\D/g, '');
+          return digits.length >= 9 && digits.length <= 15 ? '' : 'Please enter a valid contact number.';
+        },
+      },
+      {
+        el: serviceSelect,
+        label: 'Service required',
+        check: (v) => (v ? '' : 'Please select the service you require.'),
+      },
+      {
+        el: get<HTMLTextAreaElement>('#f-message'),
+        label: 'Project details',
+        check: (v) =>
+          !v ? 'Please tell us about your project or requirement.' : v.length < 20 ? 'Please add a little more detail (at least 20 characters).' : '',
+      },
+    ];
+    const consent = get<HTMLInputElement>('#f-consent');
+
+    const setError = (el: HTMLElement, msg: string) => {
+      const err = form.querySelector<HTMLElement>(`#${el.id}-err`);
+      if (err) err.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+
+    const validateField = (r: Rule) => {
+      const msg = r.check(r.el.value.trim());
+      setError(r.el, msg);
+      return msg;
+    };
+
+    rules.forEach((r) => {
+      r.el.addEventListener('blur', () => r.el.value.trim() && validateField(r));
+      r.el.addEventListener('input', () => r.el.getAttribute('aria-invalid') === 'true' && validateField(r));
+      r.el.addEventListener('change', () => r.el.getAttribute('aria-invalid') === 'true' && validateField(r));
+    });
+    consent.addEventListener('change', () => consent.checked && setError(consent, ''));
+
+    const collect = () => {
+      const fd = new FormData(form);
+      return {
+        fullName: String(fd.get('fullName') || '').trim(),
+        company: String(fd.get('company') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        service: serviceSelect.options[serviceSelect.selectedIndex]?.text || '',
+        location: String(fd.get('location') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+      };
+    };
+
+    const asText = (d: ReturnType<typeof collect>) =>
+      [
+        'Enquiry for MNB Projects',
+        '',
+        `Name: ${d.fullName}`,
+        `Company: ${d.company || '-'}`,
+        `Email: ${d.email}`,
+        `Contact number: ${d.phone}`,
+        `Service required: ${d.service}`,
+        `Project location: ${d.location || '-'}`,
+        '',
+        'Project details:',
+        d.message,
+      ].join('\n');
+
+    const showStatus = (tplId: string, data?: ReturnType<typeof collect>) => {
+      const tpl = document.getElementById(tplId) as HTMLTemplateElement;
+      statusEl.replaceChildren(tpl.content.cloneNode(true));
+      statusEl.hidden = false;
+
+      if (data) {
+        const mailto = statusEl.querySelector<HTMLAnchorElement>('[data-mailto]');
+        if (mailto && email) {
+          mailto.href = `mailto:${email}?subject=${encodeURIComponent(`Website enquiry – ${data.service}`)}&body=${encodeURIComponent(asText(data))}`;
+        }
+        const copyBtn = statusEl.querySelector<HTMLButtonElement>('[data-copy]');
+        copyBtn?.addEventListener('click', async () => {
+          const label = copyBtn.querySelector('[data-copy-label]')!;
+          try {
+            await navigator.clipboard.writeText(asText(data));
+            label.textContent = 'Copied to clipboard';
+          } catch {
+            label.textContent = 'Copy failed: please copy manually';
+          }
+        });
+      }
+      statusEl.focus({ preventScroll: false });
+      statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.hidden = true;
+
+      const errors: { id: string; label: string; msg: string }[] = [];
+      rules.forEach((r) => {
+        const msg = validateField(r);
+        if (msg) errors.push({ id: r.el.id, label: r.label, msg });
+      });
+      if (!consent.checked) {
+        const msg = 'Please confirm your consent so that we can respond to your enquiry.';
+        setError(consent, msg);
+        errors.push({ id: consent.id, label: 'Consent', msg });
+      } else {
+        setError(consent, '');
+      }
+
+      const list = summary.querySelector('ul')!;
+      if (errors.length) {
+        list.replaceChildren(
+          ...errors.map((er) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `#${er.id}`;
+            a.textContent = er.msg;
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              document.getElementById(er.id)?.focus();
+            });
+            li.append(a);
+            return li;
+          }),
+        );
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+      summary.hidden = true;
+
+      // Honeypot: silently stop bots
+      const hp = form.querySelector<HTMLInputElement>('#f-website');
+      if (hp && hp.value) return;
+
+      const data = collect();
+
+      if (!endpoint) {
+        showStatus('tpl-offline', data);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, _subject: `Website enquiry – ${data.service}` }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        showStatus('tpl-success');
+      } catch {
+        showStatus('tpl-error', data);
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Submit Enquiry';
+      }
+    });
+  }
+</script>

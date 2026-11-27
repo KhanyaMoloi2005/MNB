@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+
+const items = [
+  { key: 'linkedin', label: 'LinkedIn', href: site.social.linkedin },
+  { key: 'facebook', label: 'Facebook', href: site.social.facebook },
+  { key: 'instagram', label: 'Instagram', href: site.social.instagram },
+  { key: 'x', label: 'X (Twitter)', href: site.social.x },
+] as const;
+---
+
+<ul class="social" role="list">
+  {
+    items.map((i) =>
+      i.href ? (
+        <li>
+          <a href={i.href} target="_blank" rel="noopener noreferrer" class="social__link" aria-label={`MNB Projects on ${i.label}`}>
+            <Icon name={i.key} size={17} />
+          </a>
+        </li>
+      ) : (
+        <li>
+          <span class="social__link is-pending" title={`${i.label} — link to be added`} aria-label={`${i.label} profile link to be added`} role="img">
+            <Icon name={i.key} size={17} />
+          </span>
+        </li>
+      ),
+    )
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .social__link {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--steel-300);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  a.social__link:hover {
+    background: var(--red-600);
+    border-color: var(--red-600);
+    color: var(--white);
+  }
+  .social__link.is-pending {
+    opacity: 0.45;
+    border-style: dashed;
+    cursor: default;
+  }
+</style>

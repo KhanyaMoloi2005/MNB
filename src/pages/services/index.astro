@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+import heroImg from '../../assets/photos/excavator-lowbed.jpg';
+---
+
+<BaseLayout
+  title="Our Services"
+  description="Explore MNB Projects’ four service divisions: Logistics & Transport, Plant Hire, Maintenance and Construction. Integrated services from one accountable South African contractor."
+>
+  <PageHero
+    eyebrow="Our services"
+    title="Four divisions. One accountable contractor."
+    lead="Logistics, equipment, maintenance and construction, available individually or combined into one integrated service."
+    image={heroImg}
+    position="center 60%"
+    crumbs={[{ label: 'Services' }]}
+  />
+
+  <nav class="svc-nav" aria-label="Service divisions">
+    <div class="container">
+      <ul role="list">
+        {
+          services.map((s) => (
+            <li>
+              <a href={`#${s.slug}`}>
+                <span>{s.number}</span>
+                {s.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section section--tight intro" aria-label="Introduction">
+    <div class="container container--narrow">
+      <p class="lead center" data-reveal>
+        Each MNB Projects division can be engaged on its own. Clients get the most value when they are combined, for
+        example haulage and plant for an earthworks package, or construction followed by a planned maintenance contract.
+        You deal with one contractor throughout.
+      </p>
+    </div>
+  </section>
+
+  {
+    services.map((s, i) => (
+      <section id={s.slug} class:list={['division', { 'section--alt': i % 2 === 1 }]} aria-labelledby={`${s.slug}-title`}>
+        <div class:list={['container division__grid', { 'is-flipped': i % 2 === 1 }]}>
+          <div class="division__media" data-reveal>
+            <div class="media media--zoom ratio-4x3 framed-lite">
+              <Photo src={s.hero.src} alt={s.hero.alt} sizes="(min-width: 960px) 50vw, 100vw" widths={[480, 800, 1200, 1600]} />
+            </div>
+            <span class="division__num" aria-hidden="true">
+              {s.number}
+            </span>
+          </div>
+          <div class="division__body" data-reveal style="--d:1">
+            <span class="eyebrow">Division {s.number}</span>
+            <h2 id={`${s.slug}-title`}>{s.title}</h2>
+            <p class="lead">{s.tagline}</p>
+            <p class="division__intro">{s.intro[0]}</p>
+            <ul class="checklist checklist--2">
+              {s.capabilities.map((c) => (
+                <li>{c.title}</li>
+              ))}
+            </ul>
+            {s.slug === 'plant-hire' && (
+              <p class="division__note">
+                <Icon name="info" size={18} />
+                <span>
+                  Available on <strong>wet hire</strong> (with operator) or <strong>dry hire</strong> (machine only), on
+                  short-term or long-term arrangements.
+                </span>
+              </p>
+            )}
+            <div class="btn-row">
+              <a href={`/services/${s.slug}/`} class="btn btn--dark">
+                View {s.shortTitle} <Icon name="arrow-right" />
+              </a>
+              <a href={`/contact/?service=${s.slug}`} class="btn btn--outline">
+                Request a Quote
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section--dark combo" aria-labelledby="combo-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <span class="eyebrow">Integrated packages</span>
+          <h2 id="combo-title">Combine divisions for a more efficient project.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:1">
+          Examples of how services can be packaged. Every scope is confirmed with the client and quoted to their
+          requirements.
+        </p>
+      </div>
+      <ul role="list" class="combo__grid">
+        <li data-reveal>
+          <div class="combo__tags"><span>Plant Hire</span><span>Logistics</span><span>Construction</span></div>
+          <h3>Earthworks &amp; access roads</h3>
+          <p>Excavation, haulage of fill and aggregates, compaction and road building, delivered as one package.</p>
+        </li>
+        <li data-reveal style="--d:1">
+          <div class="combo__tags"><span>Logistics</span><span>Plant Hire</span><span>Maintenance</span></div>
+          <h3>Mine &amp; stockpile support</h3>
+          <p>Bulk haulage, loading equipment and haul road maintenance coordinated around the mine’s production plan.</p>
+        </li>
+        <li data-reveal style="--d:2">
+          <div class="combo__tags"><span>Construction</span><span>Maintenance</span></div>
+          <h3>Build &amp; maintain</h3>
+          <p>Construction or refurbishment of facilities, followed by a planned maintenance contract after handover.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Need more than one service? Let’s scope it together." />
+</BaseLayout>
+
+<style>
+  .svc-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    background: var(--white);
+    border-bottom: 1px solid var(--steel-200);
+  }
+  @media (max-width: 640px) {
+    .svc-nav {
+      top: 72px;
+    }
+  }
+  .svc-nav ul {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .svc-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-nav li {
+    flex: 1 0 auto;
+  }
+  .svc-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 0.9375rem;
+    color: var(--navy-900);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+  .svc-nav a:hover {
+    border-color: var(--red-600);
+    background: var(--steel-50);
+  }
+  .svc-nav span {
+    font-size: 0.75rem;
+    color: var(--red-600);
+  }
+  .center {
+    text-align: center;
+  }
+  .intro {
+    padding-bottom: 0;
+  }
+
+  .division {
+    padding-block: var(--section);
+  }
+  .division__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 2rem + 3vw, 5.5rem);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .division__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .division__grid.is-flipped .division__media {
+      order: 2;
+    }
+  }
+  .division__media {
+    position: relative;
+  }
+  .division__num {
+    position: absolute;
+    left: 0.25em;
+    bottom: 0.05em;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 3rem + 7vw, 9rem);
+    font-weight: 800;
+    font-stretch: 80%;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 20px rgba(5, 14, 27, 0.25);
+    pointer-events: none;
+  }
+  .division__body {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+  .division__intro {
+    color: var(--steel-700);
+  }
+  .division__body .checklist {
+    width: 100%;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--steel-200);
+  }
+  .division__note {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--steel-100);
+    border-left: 3px solid var(--blue-600);
+    font-size: 0.9375rem;
+    color: var(--steel-700);
+  }
+  .division__note :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--blue-600);
+  }
+  .division__body .btn-row {
+    margin-top: 0.5rem;
+  }
+
+  .combo__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .combo__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .combo__grid li {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .combo__grid li:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .combo__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .combo__tags span {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .combo__tags span:first-child {
+    background: var(--red-600);
+  }
+  .combo__grid h3 {
+    font-size: 1.35rem;
+  }
+  .combo__grid p {
+    font-size: 0.9375rem;
+  }
+</style>

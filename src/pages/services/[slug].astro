@@ -1,0 +1,690 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, type Service } from '../../data/services';
+import { industries } from '../../data/industries';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const idx = services.findIndex((s) => s.slug === service.slug);
+const prev = services[(idx - 1 + services.length) % services.length];
+const next = services[(idx + 1) % services.length];
+const others = services.filter((s) => s.slug !== service.slug);
+const relatedIndustries = industries.filter((i) => service.industries.includes(i.id));
+
+const materials = ['Aggregates', 'Coal', 'Chrome', 'Sand', 'Stone', 'Building materials'];
+---
+
+<BaseLayout title={service.seoTitle} description={service.seoDescription}>
+  <PageHero
+    eyebrow={`Division ${service.number}`}
+    title={service.title}
+    lead={service.tagline}
+    image={service.hero.src}
+    imageAlt={service.hero.alt}
+    size="lg"
+    position="center 55%"
+    crumbs={[{ label: 'Services', href: '/services/' }, { label: service.title }]}
+  >
+    <div class="btn-row hero-actions">
+      <a href={`/contact/?service=${service.slug}`} class="btn">Request a Quote <Icon name="arrow-right" /></a>
+      <a href="#capabilities" class="btn btn--ghost-light">View capabilities</a>
+    </div>
+  </PageHero>
+
+  <!-- Overview -->
+  <section class="section" aria-labelledby="ov-title">
+    <div class="container overview">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Overview</span>
+        <h2 id="ov-title">{service.headline}</h2>
+        {service.intro.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      </div>
+      <aside class="quote-card" data-reveal style="--d:1" aria-label="Request a quotation">
+        <span class="icon-tile"><Icon name={service.icon} /></span>
+        <h3>Request a {service.shortTitle.toLowerCase()} quotation</h3>
+        <p>Share your scope, location, quantities and timeline, and we will prepare a quotation for your requirement.</p>
+        <a href={`/contact/?service=${service.slug}`} class="btn btn--block">Start an enquiry <Icon name="arrow-right" /></a>
+        <ul role="list">
+          <li><Icon name="check" size={16} /> Scoped to your requirement</li>
+          <li><Icon name="check" size={16} /> Clear terms, agreed up front</li>
+          <li><Icon name="check" size={16} /> Can be combined with other divisions</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section section--alt" id="capabilities" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Capabilities</span>
+        <h2 id="cap-title">What we offer</h2>
+      </div>
+      <ul role="list" class="caps">
+        {
+          service.capabilities.map((c, i) => (
+            <li data-reveal style={`--d:${i % 3}`}>
+              <span class="icon-tile">
+                <Icon name={c.icon} />
+              </span>
+              <div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Division-specific feature -->
+  {
+    service.slug === 'plant-hire' && (
+      <section class="section" aria-labelledby="hire-title">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div data-reveal>
+              <span class="eyebrow">Hire options</span>
+              <h2 id="hire-title">Wet hire or dry hire, on your terms.</h2>
+            </div>
+            <p class="lead" data-reveal style="--d:1">
+              Choose the arrangement that suits your project, your team and your budget. Responsibilities for operators,
+              fuel, servicing and transport are confirmed in each hire agreement.
+            </p>
+          </div>
+          <div class="hire">
+            <article class="hire__card hire__card--wet on-dark" data-reveal>
+              <span class="hire__label">Option A</span>
+              <h3>Wet hire</h3>
+              <p class="hire__sub">Machine supplied with a competent operator</p>
+              <ul class="checklist">
+                <li>Suits clients who want productive output without managing operators</li>
+                <li>Operator supplied with the equipment</li>
+                <li>Fuel and servicing arrangements agreed per contract</li>
+                <li>Ideal for defined tasks and production work</li>
+              </ul>
+            </article>
+            <article class="hire__card" data-reveal style="--d:1">
+              <span class="hire__label">Option B</span>
+              <h3>Dry hire</h3>
+              <p class="hire__sub">Machine only. The client provides the operator.</p>
+              <ul class="checklist">
+                <li>Suits clients with their own qualified operators</li>
+                <li>Client controls day-to-day operation of the equipment</li>
+                <li>Responsibilities for fuel, daily checks and care set out in the agreement</li>
+                <li>Flexible for in-house teams and ongoing works</li>
+              </ul>
+            </article>
+          </div>
+          <div class="terms" data-reveal>
+            <div>
+              <Icon name="clock" size={22} />
+              <div>
+                <h3>Short-term hire</h3>
+                <p>For specific tasks, peak periods or breakdown replacement, by the day or week.</p>
+              </div>
+            </div>
+            <div>
+              <Icon name="clipboard-list" size={22} />
+              <div>
+                <h3>Long-term hire</h3>
+                <p>Monthly or contract-length arrangements for ongoing operations and longer projects.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.slug === 'logistics-transport' && (
+      <section class="section" aria-labelledby="mat-title">
+        <div class="container split">
+          <div class="prose" data-reveal>
+            <span class="eyebrow">Materials</span>
+            <h2 id="mat-title">Bulk materials we transport</h2>
+            <p>
+              Our haulage service is built around the bulk and construction materials that mining, civil and building
+              projects depend on.
+            </p>
+            <ul role="list" class="chips">
+              {materials.map((m) => (
+                <li class="tag">
+                  <span class="diamond" /> {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="routes on-dark" data-reveal style="--d:1">
+            <h3>Typical movements</h3>
+            <ol role="list">
+              <li>
+                <span>A</span> Mine / quarry / supplier
+              </li>
+              <li>
+                <span>B</span> Stockpile, siding or port
+              </li>
+              <li>
+                <span>C</span> Project site or client yard
+              </li>
+            </ol>
+            <p>Every movement is supported by load tracking and reporting.</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.slug === 'maintenance' && (
+      <section class="section" aria-labelledby="mm-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">How we engage</span>
+            <h2 id="mm-title">Reactive repairs or planned maintenance.</h2>
+          </div>
+          <div class="hire">
+            <article class="hire__card" data-reveal>
+              <span class="hire__label">Responsive</span>
+              <h3>Once-off &amp; reactive work</h3>
+              <p class="hire__sub">Defined repairs and call-outs</p>
+              <ul class="checklist">
+                <li>Repairs to roofs, plumbing, paving and fencing</li>
+                <li>Pothole repairs, grading and drainage clearing</li>
+                <li>Quoted per scope of work</li>
+              </ul>
+            </article>
+            <article class="hire__card hire__card--wet on-dark" data-reveal style="--d:1">
+              <span class="hire__label">Planned</span>
+              <h3>Planned maintenance contracts</h3>
+              <p class="hire__sub">Scheduled care for facilities, roads and sites</p>
+              <ul class="checklist">
+                <li>Agreed scope, frequency and service levels</li>
+                <li>One coordinator for multiple maintenance trades</li>
+                <li>Regular reporting on completed work</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.slug === 'construction' && (
+      <section class="section" aria-labelledby="cc-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Scope</span>
+            <h2 id="cc-title">Civil works and building construction.</h2>
+          </div>
+          <div class="hire">
+            <article class="hire__card hire__card--wet on-dark" data-reveal>
+              <span class="hire__label">Civil</span>
+              <h3>Civil engineering works</h3>
+              <ul class="checklist">
+                <li>Bulk earthworks and platforms</li>
+                <li>Access roads and hardstands</li>
+                <li>Stormwater infrastructure</li>
+                <li>Small bridges and culverts</li>
+              </ul>
+            </article>
+            <article class="hire__card" data-reveal style="--d:1">
+              <span class="hire__label">Building</span>
+              <h3>Building construction</h3>
+              <ul class="checklist">
+                <li>Commercial construction</li>
+                <li>Industrial construction</li>
+                <li>Residential construction</li>
+                <li>Building refurbishments</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Gallery -->
+  <section class="section section--tight gallery-wrap" aria-label={`${service.title} imagery`}>
+    <div class="container">
+      <ul role="list" class="gallery">
+        {
+          service.gallery.map((g, i) => (
+            <li class:list={['media media--zoom', i === 0 ? 'g-lg' : '']} data-reveal style={`--d:${i}`}>
+              <Photo src={g.src} alt={g.alt} sizes={i === 0 ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Industries + integration -->
+  <section class="section section--alt" aria-labelledby="int-title">
+    <div class="container split split--top">
+      <div data-reveal>
+        <span class="eyebrow">Industries served</span>
+        <h2 id="int-title" class="mt">Where this division adds value</h2>
+        <ul role="list" class="ind-links">
+          {
+            relatedIndustries.map((ind) => (
+              <li>
+                <a href={`/industries/#${ind.id}`}>
+                  <Icon name={ind.icon} size={22} />
+                  <span>{ind.title}</span>
+                  <Icon name="arrow-right" size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div data-reveal style="--d:1">
+        <span class="eyebrow">Works well with</span>
+        <h2 class="mt">Combine with our other divisions</h2>
+        <ul role="list" class="others">
+          {
+            others.map((o) => (
+              <li>
+                <a href={`/services/${o.slug}/`}>
+                  <span class="others__num">{o.number}</span>
+                  <span>
+                    <strong>{o.title}</strong>
+                    <small>{o.tagline}</small>
+                  </span>
+                  <Icon name="arrow-up-right" size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More divisions">
+    <div class="container pager__inner">
+      <a href={`/services/${prev.slug}/`} rel="prev">
+        <small>Previous division</small>
+        <span><Icon name="arrow-left" size={18} /> {prev.title}</span>
+      </a>
+      <a href={`/services/${next.slug}/`} rel="next" class="pager__next">
+        <small>Next division</small>
+        <span>{next.title} <Icon name="arrow-right" size={18} /></span>
+      </a>
+    </div>
+  </nav>
+
+  <CtaBand title={`Discuss your ${service.shortTitle.toLowerCase()} requirements with us.`} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 0.75rem;
+  }
+  .overview {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: start;
+  }
+  @media (min-width: 1000px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr) 380px;
+    }
+  }
+  .overview h2 {
+    margin-top: 1.25rem;
+    max-width: 22ch;
+  }
+  .quote-card {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    display: grid;
+    gap: 1.1rem;
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--steel-200);
+    border-top: 3px solid var(--red-600);
+    box-shadow: var(--shadow-md);
+  }
+  .quote-card h3 {
+    font-size: 1.35rem;
+  }
+  .quote-card p {
+    font-size: 0.9375rem;
+    color: var(--steel-600);
+  }
+  .quote-card ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--steel-150);
+    font-size: var(--fs-sm);
+    color: var(--steel-700);
+  }
+  .quote-card li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .quote-card li :global(svg) {
+    color: var(--success);
+  }
+
+  .caps {
+    display: grid;
+    border-top: 1px solid var(--steel-200);
+    border-left: 1px solid var(--steel-200);
+    background: var(--white);
+  }
+  @media (min-width: 640px) {
+    .caps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .caps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .caps li {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    padding: 2rem 1.75rem;
+    background: var(--white);
+    border-right: 1px solid var(--steel-200);
+    border-bottom: 1px solid var(--steel-200);
+    transition: background-color 0.3s;
+  }
+  .caps li:hover {
+    background: var(--steel-50);
+  }
+  .caps li:hover .icon-tile {
+    background: var(--red-600);
+    border-color: var(--red-600);
+    color: var(--white);
+  }
+  .caps h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+  .caps p {
+    font-size: 0.9375rem;
+    color: var(--steel-600);
+  }
+
+  /* Hire / two-option cards */
+  .hire {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 860px) {
+    .hire {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .hire__card {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border: 1px solid var(--steel-200);
+    background: var(--white);
+  }
+  .hire__card--wet {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+  }
+  .hire__label {
+    justify-self: start;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--red-600);
+  }
+  .hire__card h3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  }
+  .hire__sub {
+    color: var(--steel-600);
+    margin-top: -0.5rem;
+  }
+  .hire__card--wet .hire__sub {
+    color: var(--steel-300);
+  }
+  .hire__card .checklist {
+    margin-top: 0.75rem;
+  }
+  .terms {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 860px) {
+    .terms {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .terms > div {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--steel-50);
+    border-left: 3px solid var(--blue-600);
+  }
+  .terms :global(svg) {
+    flex: none;
+    color: var(--blue-600);
+    margin-top: 0.15rem;
+  }
+  .terms h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .terms p {
+    font-size: 0.9375rem;
+    color: var(--steel-600);
+  }
+
+  .prose .eyebrow + h2,
+  .mt {
+    margin-top: 1.25rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem !important;
+  }
+  .chips .tag {
+    font-size: 0.8125rem;
+    padding: 0.55rem 0.9rem;
+  }
+  .chips .diamond {
+    width: 6px;
+    height: 6px;
+  }
+  .routes {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .routes ol {
+    display: grid;
+    gap: 0;
+  }
+  .routes li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .routes li + li::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: -14px;
+    height: 28px;
+    width: 2px;
+    background: repeating-linear-gradient(var(--steel-400) 0 4px, transparent 4px 8px);
+  }
+  .routes li span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--navy-800);
+  }
+  .routes li:last-child span {
+    background: var(--red-600);
+    border-color: var(--red-600);
+  }
+  .routes p {
+    font-size: var(--fs-sm);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Gallery */
+  .gallery-wrap {
+    padding-top: 0;
+  }
+  .gallery {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .gallery {
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: clamp(460px, 48vw, 640px);
+    }
+    .gallery .g-lg {
+      grid-row: span 2;
+    }
+  }
+  .gallery li {
+    aspect-ratio: 16 / 10;
+  }
+  @media (min-width: 900px) {
+    .gallery li {
+      aspect-ratio: auto;
+    }
+  }
+  .gallery li :global(picture) {
+    height: 100%;
+  }
+
+  .ind-links,
+  .others {
+    margin-top: 2rem;
+    border-top: 1px solid var(--steel-200);
+  }
+  .ind-links a,
+  .others a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0.25rem;
+    border-bottom: 1px solid var(--steel-200);
+    transition: padding 0.3s var(--ease), background-color 0.3s;
+  }
+  .ind-links a:hover,
+  .others a:hover {
+    padding-left: 0.85rem;
+    background: var(--white);
+  }
+  .ind-links a > :global(svg:first-child) {
+    color: var(--red-600);
+  }
+  .ind-links span {
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--navy-900);
+  }
+  .ind-links a > :global(svg:last-child),
+  .others a > :global(svg:last-child) {
+    margin-left: auto;
+    color: var(--steel-400);
+    flex: none;
+  }
+  .others__num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--red-600);
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+  .others strong {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--navy-900);
+  }
+  .others small {
+    display: block;
+    color: var(--steel-600);
+    font-size: 0.875rem;
+  }
+
+  .pager {
+    border-top: 1px solid var(--steel-200);
+    border-bottom: 1px solid var(--steel-200);
+  }
+  .pager__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pager a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 2rem 0;
+    transition: color 0.2s;
+  }
+  .pager__next {
+    text-align: right;
+    justify-items: end;
+    border-left: 1px solid var(--steel-200);
+  }
+  .pager small {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--steel-500);
+  }
+  .pager span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 0.9rem + 0.6vw, 1.4rem);
+    color: var(--navy-900);
+  }
+  .pager a:hover span {
+    color: var(--red-600);
+  }
+</style>

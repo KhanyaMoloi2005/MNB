@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { whatsappLink } from '../config/site';
+const href = whatsappLink();
+---
+
+{
+  href && (
+    <a href={href} class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with MNB Projects on WhatsApp">
+      <Icon name="whatsapp" size={26} />
+      <span class="wa-float__label">WhatsApp us</span>
+    </a>
+  )
+}
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: clamp(1rem, 2vw, 1.75rem);
+    bottom: clamp(1rem, 2vw, 1.75rem);
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 56px;
+    padding: 0 1.1rem 0 1rem;
+    background: #1f8f4e;
+    color: var(--white);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s var(--ease), background-color 0.25s;
+  }
+  .wa-float:hover {
+    transform: translateY(-2px);
+    background: #17763f;
+  }
+  @media (max-width: 640px) {
+    .wa-float__label {
+      display: none;
+    }
+    .wa-float {
+      width: 56px;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+/**
+ * Inline SVG icons.
+ *  - Line icons: Lucide (ISC licence), read at build time — zero client JS.
+ *  - Brand icons: Simple Icons (CC0) + a simple LinkedIn glyph.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { siWhatsapp, siFacebook, siInstagram, siX } from 'simple-icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+  label?: string;
+}
+const { name, size = 24, class: className, strokeWidth = 1.75, label } = Astro.props;
+
+const brands: Record<string, string> = {
+  whatsapp: siWhatsapp.path,
+  facebook: siFacebook.path,
+  instagram: siInstagram.path,
+  x: siX.path,
+  linkedin:
+    'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
+};
+
+// Custom line icons drawn on the same 24px grid as Lucide
+const custom: Record<string, string> = {
+  excavator:
+    '<rect x="2" y="17" width="13" height="4" rx="2"/><path d="M4 17v-4.5a1 1 0 0 1 1-1h4.2a1 1 0 0 1 .83.45L12 15v2"/><path d="M12 13.5 16.5 5 21 9"/><path d="M21 9v2.5a3 3 0 0 1-3 3h-1.5"/><circle cx="5" cy="19" r=".5"/><circle cx="12" cy="19" r=".5"/>',
+};
+
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+let svg = '';
+if (custom[name]) {
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="icon icon-${name} ${className ?? ''}" ${a11y}>${custom[name]}</svg>`;
+} else if (brands[name]) {
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" class="icon icon-${name} ${className ?? ''}" ${a11y}><path d="${brands[name]}"/></svg>`;
+} else {
+  const file = path.join(process.cwd(), 'node_modules/lucide-static/icons', `${name}.svg`);
+  const raw = fs.readFileSync(file, 'utf8').replace(/<!--.*?-->/s, '').trim();
+  const inner = raw.replace(/^<svg[^>]*>/s, '').replace(/<\/svg>\s*$/s, '');
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="icon icon-${name} ${className ?? ''}" ${a11y}>${inner}</svg>`;
+}
+---
+
+<Fragment set:html={svg} />

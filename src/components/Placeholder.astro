@@ -1,0 +1,20 @@
+---
+/** Visibly marks information the company still needs to supply. */
+interface Props {
+  label: string;
+  block?: boolean;
+}
+const { label, block = false } = Astro.props;
+---
+
+{
+  block ? (
+    <div class="placeholder-block" data-placeholder>
+      [{label}]
+    </div>
+  ) : (
+    <span class="placeholder" data-placeholder>
+      [{label}]
+    </span>
+  )
+}

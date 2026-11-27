@@ -1,0 +1,521 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+
+import heroImg from '../assets/photos/truck-fleet-day.jpg';
+import overviewImg from '../assets/photos/site-supervision.jpg';
+import secondaryImg from '../assets/photos/excavator-lowbed.jpg';
+
+const values = [
+  {
+    icon: 'shield-check',
+    title: 'Safety first',
+    text: 'No task is so urgent that it cannot be done safely. We protect our people, our clients’ people and the public.',
+  },
+  {
+    icon: 'clock',
+    title: 'Reliability',
+    text: 'We do what we say we will do, when we say we will do it, and we communicate early when circumstances change.',
+  },
+  {
+    icon: 'gem',
+    title: 'Integrity',
+    text: 'We are honest in our dealings, transparent in our pricing and accountable for our commitments.',
+  },
+  {
+    icon: 'users',
+    title: 'Local empowerment',
+    text: 'We aim to create local jobs, develop skills and contribute to the communities where we work.',
+  },
+  {
+    icon: 'circle-check',
+    title: 'Accountability',
+    text: 'We take ownership of outcomes, for our own work and for the partners we bring onto a project.',
+  },
+];
+
+const r = site.registration;
+const companyInfo: { label: string; value: string | null; pending: string }[] = [
+  { label: 'Registered name', value: site.legalName, pending: '' },
+  { label: 'Trading name', value: site.tradingName, pending: '' },
+  { label: 'Established', value: site.established, pending: '' },
+  { label: 'Country', value: site.country, pending: '' },
+  { label: 'Ownership', value: 'Black-owned South African enterprise', pending: '' },
+  { label: 'Divisions', value: 'Logistics & Transport · Plant Hire · Maintenance · Construction', pending: '' },
+  { label: 'Company registration no.', value: r.companyRegistrationNumber, pending: 'To be added' },
+  { label: 'VAT number', value: r.vatNumber, pending: 'To be added' },
+  { label: 'CIDB grading', value: r.cidbGrading, pending: 'To be confirmed' },
+  { label: 'B-BBEE status', value: r.bbbeeLevel, pending: 'To be confirmed' },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="MNB Projects (Pty) Ltd is a black-owned South African integrated services company, established in April 2026, providing logistics, plant hire, maintenance and construction services."
+>
+  <PageHero
+    eyebrow="About MNB Projects"
+    title="A South African integrated services partner."
+    lead="Bringing logistics, plant hire, maintenance and construction together under one accountable contractor."
+    image={heroImg}
+    position="center 45%"
+    crumbs={[{ label: 'About Us' }]}
+  />
+
+  <!-- Overview -->
+  <section class="section" aria-labelledby="overview-title">
+    <div class="container split split--wide-left">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Company overview</span>
+        <h2 id="overview-title">Integrated services for industry and infrastructure.</h2>
+        <p class="lead">
+          {site.legalName}, trading as MNB Projects, is a South African company providing integrated services across
+          four complementary divisions: Logistics &amp; Transport, Plant Hire, Maintenance and Construction.
+        </p>
+        <p>
+          We serve mining companies, construction firms, property developers, municipalities and industrial and
+          commercial organisations. Our clients can work with one reliable contractor for their logistics, equipment,
+          maintenance and construction needs instead of coordinating several service providers.
+        </p>
+      </div>
+      <div class="framed" data-reveal style="--d:1">
+        <div class="media ratio-4x3">
+          <Photo src={overviewImg} alt="Supervisor overseeing excavation on a project site" sizes="(min-width: 960px) 45vw, 100vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="section section--alt" aria-labelledby="bg-title">
+    <div class="container split split--wide-right">
+      <div class="media ratio-4x3 bg-img" data-reveal>
+        <Photo src={secondaryImg} alt="Excavator on a low-bed trailer being moved to site" sizes="(min-width: 960px) 45vw, 100vw" />
+      </div>
+      <div class="prose" data-reveal style="--d:1">
+        <span class="eyebrow">Our background</span>
+        <h2 id="bg-title">Founded in 2026 to simplify how projects are serviced.</h2>
+        <p>
+          MNB Projects was established in April 2026 by {site.founder.name}. The company was founded on a practical
+          observation: projects in mining, construction and infrastructure often depend on several separate
+          contractors for transport, equipment, maintenance and building work, and the client is left to coordinate
+          them.
+        </p>
+        <p>
+          MNB Projects brings these capabilities into one company. As a newly established business, we are building
+          our operations, partnerships and client relationships deliberately, with a focus on safety, reliability and
+          doing the basics exceptionally well.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="section vm" aria-label="Vision and mission">
+    <div class="container vm__grid">
+      <article class="vm__card vm__card--dark on-dark" data-reveal>
+        <span class="vm__icon"><Icon name="eye" size={26} /></span>
+        <span class="eyebrow">Our vision</span>
+        <blockquote>
+          “To be the trusted one-stop project partner for Southern African industry, delivering safe, on-time and
+          cost-effective services.”
+        </blockquote>
+      </article>
+      <article class="vm__card" data-reveal style="--d:1">
+        <span class="vm__icon"><Icon name="target" size={26} /></span>
+        <span class="eyebrow">Our mission</span>
+        <blockquote>
+          “To deliver reliable logistics, equipment and infrastructure services, create local jobs and develop skills
+          while building a sustainable, black-owned enterprise.”
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section section--dark values" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Core values</span>
+        <h2 id="values-title">The principles behind every job we take on.</h2>
+      </div>
+      <ol class="values__list" role="list">
+        {
+          values.map((v, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <span class="values__num">0{i + 1}</span>
+              <span class="icon-tile">
+                <Icon name={v.icon} />
+              </span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="section" id="leadership" aria-labelledby="lead-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Leadership</span>
+        <h2 id="lead-title">Led by its founder.</h2>
+      </div>
+
+      <article class="leader" data-reveal>
+        <div class="leader__portrait" aria-label="Portrait to be supplied" role="img">
+          <span class="leader__initials">MNB</span>
+          <span class="leader__note">Portrait to be supplied</span>
+        </div>
+        <div class="leader__body">
+          <div>
+            <h3>{site.founder.name}</h3>
+            <p class="leader__role">{site.founder.title}</p>
+          </div>
+          <p>
+            {site.founder.name} is the founder and director of MNB Projects (Pty) Ltd, which was established in
+            April 2026 to give clients a single, accountable partner for logistics, equipment, maintenance and
+            construction services.
+          </p>
+          <Placeholder block label="Biography, qualifications and professional experience to be supplied by the director." />
+          <a href="/contact/" class="link-arrow">Get in touch <Icon name="arrow-right" /></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Company information -->
+  <section class="section section--alt" aria-labelledby="info-title">
+    <div class="container split split--top">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Company information</span>
+        <h2 id="info-title">Key details for procurement and vendor registration.</h2>
+        <p>
+          Procurement teams and partners can find our core company details here. Registration and compliance details
+          will be published as they are confirmed. Supporting documents can be requested through our contact page.
+        </p>
+        <a href="/contact/?service=partnership" class="link-arrow">Request company documents <Icon name="arrow-right" /></a>
+      </div>
+      <dl class="info" data-reveal style="--d:1">
+        {
+          companyInfo.map((row) => (
+            <div class="info__row">
+              <dt>{row.label}</dt>
+              <dd>{row.value ?? <Placeholder label={row.pending} />}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section class="section" aria-labelledby="goals-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <span class="eyebrow">Looking ahead</span>
+          <h2 id="goals-title">Our objectives as we grow.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:1">
+          MNB Projects is a young company. These are the goals that guide our development. They are commitments we are
+          working towards, not claims of past achievement.
+        </p>
+      </div>
+      <ul role="list" class="goals">
+        <li data-reveal>
+          <Icon name="handshake" size={28} />
+          <h3>Long-term client partnerships</h3>
+          <p>Earn the trust of clients through consistent, safe delivery, and grow into ongoing service relationships.</p>
+        </li>
+        <li data-reveal style="--d:1">
+          <Icon name="users" size={28} />
+          <h3>Local jobs &amp; skills</h3>
+          <p>Create employment and develop practical skills in the communities where we operate.</p>
+        </li>
+        <li data-reveal style="--d:2">
+          <Icon name="layers" size={28} />
+          <h3>Stronger integrated capability</h3>
+          <p>Build each of our four divisions so they work together seamlessly for our clients.</p>
+        </li>
+        <li data-reveal style="--d:3">
+          <Icon name="map-pin" size={28} />
+          <h3>A Southern African footprint</h3>
+          <p>Grow, in line with our vision, into a trusted project partner for industry across Southern Africa.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .prose .eyebrow + h2 {
+    margin-top: 1.25rem;
+  }
+  .prose h2 + * {
+    margin-top: 1.5rem;
+  }
+  .prose .link-arrow {
+    margin-top: 1.75rem;
+  }
+  .bg-img {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Vision & Mission */
+  .vm__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .vm__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .vm__card {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    padding: clamp(2rem, 1.5rem + 3vw, 4rem);
+    border: 1px solid var(--steel-200);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .vm__card--dark {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+  }
+  .vm__card::after {
+    content: '';
+    position: absolute;
+    right: -70px;
+    bottom: -70px;
+    width: 180px;
+    height: 180px;
+    border: 1px solid var(--steel-200);
+    transform: rotate(45deg);
+  }
+  .vm__card--dark::after {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .vm__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: var(--red-600);
+    color: var(--white);
+  }
+  .vm__card blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--navy-900);
+    position: relative;
+  }
+  .vm__card--dark blockquote {
+    color: var(--white);
+  }
+
+  /* Values */
+  .values__list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  @media (min-width: 640px) {
+    .values__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .values__list {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .values__list li {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 2.25rem 1.75rem 2.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  @media (min-width: 1100px) {
+    .values__list li {
+      padding: 2.5rem 1.5rem;
+      border-bottom: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .values__list li:first-child {
+      padding-left: 0;
+    }
+    .values__list li:last-child {
+      border-right: 0;
+    }
+  }
+  .values__num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ff6b70;
+  }
+  .values__list h3 {
+    font-size: 1.25rem;
+  }
+  .values__list p {
+    font-size: 0.9375rem;
+    color: var(--steel-300);
+  }
+
+  /* Leader */
+  .leader {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--steel-200);
+    background: linear-gradient(135deg, var(--steel-50), var(--white) 60%);
+  }
+  @media (min-width: 800px) {
+    .leader {
+      grid-template-columns: 320px 1fr;
+      align-items: center;
+    }
+  }
+  .leader__portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background: var(--navy-900);
+    overflow: hidden;
+  }
+  .leader__portrait::before {
+    content: '';
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    outline: 1px solid rgba(255, 255, 255, 0.1);
+    outline-offset: 8px;
+    transform: rotate(45deg);
+  }
+  .leader__initials {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 2.5rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .leader__note {
+    position: absolute;
+    bottom: 1rem;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--steel-400);
+  }
+  .leader__body {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .leader__body h3 {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  }
+  .leader__role {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red-600);
+  }
+  .leader__body > p {
+    color: var(--steel-700);
+    max-width: 62ch;
+  }
+  .leader__body .placeholder-block {
+    width: 100%;
+  }
+
+  /* Company info */
+  .info {
+    background: var(--white);
+    border: 1px solid var(--steel-200);
+  }
+  .info__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--steel-150);
+    font-size: 0.9375rem;
+  }
+  .info__row:last-child {
+    border-bottom: 0;
+  }
+  .info dt {
+    color: var(--steel-600);
+  }
+  .info dd {
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+  .info dd .placeholder {
+    font-weight: 400;
+  }
+  @media (max-width: 520px) {
+    .info__row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+
+  /* Goals */
+  .goals {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .goals {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .goals {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .goals li {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 2rem 1.75rem;
+    border-top: 3px solid var(--navy-900);
+    background: var(--steel-50);
+  }
+  .goals li :global(svg) {
+    color: var(--red-600);
+  }
+  .goals h3 {
+    font-size: 1.2rem;
+  }
+  .goals p {
+    font-size: 0.9375rem;
+    color: var(--steel-600);
+  }
+</style>
