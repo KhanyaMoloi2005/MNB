@@ -28,6 +28,9 @@
   --notice-bg: #fbf6ea;
   --notice-line: #ecd9ae;
   --scrim: rgba(23, 25, 28, 0.04);
+  --on-ink: #fdfdfb;
+  --on-ink-2: #b4b7bc;
+  --line-on-ink: rgba(253, 253, 251, 0.22);
   --disabled-bg: #e4e3de;
   --disabled-ink: #5d6066;
 

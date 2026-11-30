@@ -27,7 +27,8 @@ const {
 <style>
   .close {
     padding-block: var(--section);
-    border-top: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--on-ink-2);
   }
   .close__inner {
     display: grid;
@@ -41,11 +42,27 @@ const {
     }
   }
   .close h2 {
-    text-wrap: balance;
     max-width: 14ch;
+    color: var(--on-ink);
+    text-wrap: balance;
+  }
+  .close .lead {
+    color: var(--on-ink-2);
+  }
+  .close :focus-visible {
+    outline-color: var(--on-ink);
   }
   .close__side {
     display: grid;
     gap: 1.75rem;
+  }
+  .close .btn--quiet {
+    color: var(--on-ink);
+    border-color: var(--line-on-ink);
+  }
+  .close .btn--quiet:hover {
+    background: var(--on-ink);
+    border-color: var(--on-ink);
+    color: var(--ink);
   }
 </style>
