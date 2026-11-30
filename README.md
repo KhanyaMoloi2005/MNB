@@ -31,7 +31,7 @@ shown as a clearly marked placeholder (e.g. *[Email address to be confirmed]*) o
 | `registration.*` | Company reg. no., VAT, CIDB grading and B-BBEE status on the About page and in the footer |
 | `social.*` | Turns the greyed-out social icons into live links |
 | `formEndpoint` | Activates real form submission (see below) |
-| `mapEmbedUrl` | Replaces the map placeholder with a Google Map |
+| `mapEmbedUrl` | Adds a Google Map below the contact form |
 
 Set the environment variable `SITE_URL` (e.g. `https://www.yourdomain.co.za`) at build time to enable canonical URLs,
 absolute Open Graph URLs and a populated `sitemap.xml`.
@@ -55,15 +55,30 @@ src/
   config/site.ts         ← company details, placeholders, integrations
   data/services.ts       ← the four service divisions (content + images)
   data/industries.ts     ← industries served
-  components/            ← Header, Footer, PageHero, CtaBand, ContactForm, Photo, Icon, Logo…
+  components/            ← Header, Footer, PageIntro, Close, ContactForm, Photo, Logo…
   layouts/BaseLayout.astro  ← <head>, SEO meta, Open Graph, JSON-LD, fonts
   pages/                 ← Home, About, Services (+ 4 division pages), Industries, Contact, Privacy, 404
-  styles/global.css      ← design system (colours, type, spacing, buttons)
+  styles/global.css      ← design tokens and base styles (colours, type, spacing, buttons)
   assets/brand/          ← logo badge (from images/Logo.jpg, background outside the diamond made transparent)
-  assets/photos/         ← optimised photography (served as AVIF/WebP with responsive sizes)
+  assets/photos/         ← optimised photography (served as WebP with responsive sizes)
 images/                  ← original uploads (unchanged)
 public/                  ← favicons, web manifest, social share image
 ```
+
+## Design
+
+The design is deliberately simple: white space, one typeface and one accent colour, so the photographs carry the
+page. It was redesigned against four anti-"AI look" design skills: Impeccable, Hallmark, Unslop and Taste. The
+house rules, so future edits stay consistent:
+
+- **One typeface:** IBM Plex Sans (weights 400–600). Hierarchy comes from size, not heavy weights.
+- **One accent:** the logo's red, used only for the primary button. Everything else is warm grey on near-white.
+- **Photographs at full strength:** no dark overlays, no captions, no filters on top of them.
+- **No decoration:** no eyebrow labels in spaced-out capitals, no numbered badges (01/02), no icon tiles, no
+  gradients, no glows, no card grids.
+- **Lists are plain text rows** separated by hairlines.
+- **Motion:** the page intro fades in once on load; nothing animates on scroll. Disabled for reduced-motion users.
+- **Tokens:** every colour and size is a variable in `src/styles/global.css`. Change them there, not inline.
 
 ## Imagery
 

@@ -1,22 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import heroImg from '../assets/photos/loader-stockpile.jpg';
+import PageIntro from '../components/PageIntro.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex>
-  <PageHero
-    eyebrow="Error 404"
-    title="This page could not be found."
-    lead="The page may have moved or the link may be incorrect. Use the links below to find what you need."
-    image={heroImg}
-    size="lg"
-  >
-    <div class="btn-row" style="margin-top:0.75rem">
-      <a href="/" class="btn">Back to home <Icon name="arrow-right" /></a>
-      <a href="/services/" class="btn btn--ghost-light">Our services</a>
-      <a href="/contact/" class="btn btn--ghost-light">Contact us</a>
+  <PageIntro title="This page could not be found" lead="It may have moved, or the link may be wrong.">
+    <div class="actions" data-enter="2">
+      <a href="/" class="btn">Go to the home page</a>
+      <a href="/contact/" class="btn btn--quiet">Contact us</a>
     </div>
-  </PageHero>
+  </PageIntro>
 </BaseLayout>

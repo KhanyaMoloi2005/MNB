@@ -1,0 +1,51 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+  service?: string;
+}
+const {
+  title = 'Tell us about your project',
+  text = 'Send us the scope, the site and the timeline. We will come back to you with a quotation.',
+  service,
+} = Astro.props;
+---
+
+<section class="close">
+  <div class="container close__inner">
+    <h2>{title}</h2>
+    <div class="close__side">
+      <p class="lead">{text}</p>
+      <div class="actions">
+        <a href={service ? `/contact/?service=${service}` : '/contact/'} class="btn">Request a quote</a>
+        <a href="/services/" class="btn btn--quiet">Our services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .close {
+    padding-block: var(--section);
+    border-top: 1px solid var(--line);
+  }
+  .close__inner {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .close__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: end;
+    }
+  }
+  .close h2 {
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .close__side {
+    display: grid;
+    gap: 1.75rem;
+  }
+</style>

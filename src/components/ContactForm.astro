@@ -15,15 +15,14 @@ const options = [
 ---
 
 <form class="cform" novalidate data-contact-form data-endpoint={endpoint} data-email={email} aria-describedby="form-intro">
-  <p id="form-intro" class="cform__intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+  <p id="form-intro" class="cform__intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required</p>
 
   {
     !endpoint && (
       <div class="cform__setup" role="note">
-        <Icon name="info" size={18} />
         <p>
-          <strong>Online submission is being set up.</strong> You can complete the form now. It will tell you clearly
-          that your enquiry has not been sent yet, and give you a copy of your message to send another way.
+          Online sending is still being set up. You can fill in the form; it will tell you plainly that your enquiry
+          has not been sent and give you a copy to send another way.
         </p>
       </div>
     )
@@ -100,8 +99,7 @@ const options = [
 
   <div class="cform__actions">
     <button type="submit" class="btn" data-submit>
-      <span data-submit-label>Submit Enquiry</span>
-      <Icon name="send" />
+      <span data-submit-label>Send enquiry</span>
     </button>
   </div>
 
@@ -110,7 +108,6 @@ const options = [
 
 <template id="tpl-success">
   <div class="status status--success">
-    <Icon name="circle-check" size={24} />
     <div>
       <h3>Thank you, your enquiry has been sent.</h3>
       <p>We have received your message and will be in touch using the details you provided.</p>
@@ -120,21 +117,19 @@ const options = [
 
 <template id="tpl-error">
   <div class="status status--error">
-    <Icon name="alert-circle" size={24} />
     <div>
       <h3>Your enquiry could not be sent.</h3>
       <p>
         Something went wrong while sending your message. Your details are still in the form, so please try again
         shortly{email ? ' or email us directly' : ''}.
       </p>
-      {email && <a class="link-arrow" href={mailLink()!} data-mailto>Email us instead <Icon name="arrow-right" /></a>}
+      {email && <a class="link" href={mailLink()!} data-mailto>Email us instead</a>}
     </div>
   </div>
 </template>
 
 <template id="tpl-offline">
   <div class="status status--notice">
-    <Icon name="info" size={24} />
     <div>
       <h3>Your enquiry has not been sent.</h3>
       <p>
@@ -143,10 +138,10 @@ const options = [
         contact details are published.
       </p>
       <div class="status__actions">
-        <button type="button" class="btn btn--outline" data-copy>
+        <button type="button" class="btn btn--quiet btn--small" data-copy>
           <span data-copy-label>Copy enquiry text</span>
         </button>
-        {email && <a class="btn btn--dark" href="#" data-mailto>Open in email app</a>}
+        {email && <a class="btn btn--small" href="#" data-mailto>Open in email app</a>}
       </div>
     </div>
   </div>
@@ -158,28 +153,21 @@ const options = [
     gap: 1.75rem;
   }
   .cform__intro {
-    font-size: var(--fs-sm);
-    color: var(--steel-600);
+    font-size: var(--step--1);
+    color: var(--ink-3);
   }
   .cform__setup {
-    display: flex;
-    gap: 0.85rem;
     padding: 1rem 1.25rem;
-    background: #eef3fc;
-    border-left: 3px solid var(--blue-600);
-    font-size: 0.9rem;
-    color: var(--steel-700);
-  }
-  .cform__setup :global(svg) {
-    flex: none;
-    color: var(--blue-600);
-    margin-top: 0.2rem;
+    background: var(--paper-2);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
   }
   .cform__summary {
     padding: 1rem 1.25rem;
-    border: 1px solid #f3c1bd;
-    border-left: 3px solid var(--danger);
-    background: #fdf3f2;
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+    background: var(--danger-bg);
     color: var(--danger);
     font-size: 0.9375rem;
   }
@@ -196,7 +184,7 @@ const options = [
   }
   @media (min-width: 640px) {
     .cform__grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .field--full {
       grid-column: 1 / -1;
@@ -208,12 +196,12 @@ const options = [
     align-content: start;
   }
   .field label {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--navy-900);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
   }
   .req {
-    color: var(--red-600);
+    color: var(--ink-3);
   }
   .field input[type='text'],
   .field input[type='email'],
@@ -221,84 +209,81 @@ const options = [
   .field select,
   .field textarea {
     width: 100%;
-    min-height: 52px;
-    padding: 0.8rem 1rem;
+    min-height: 48px;
+    padding: 0.75rem 0.9rem;
     font-size: 1rem;
-    background: var(--white);
-    border: 1px solid var(--steel-300);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
     appearance: none;
   }
   .field textarea {
     resize: vertical;
-    min-height: 160px;
+    min-height: 168px;
     line-height: 1.55;
   }
   .field ::placeholder {
-    color: var(--steel-400);
+    color: var(--ink-3);
   }
   .field input:hover,
   .field select:hover,
   .field textarea:hover {
-    border-color: var(--steel-500);
+    border-color: var(--ink-3);
   }
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
     outline: none;
-    border-color: var(--navy-800);
-    box-shadow: 0 0 0 3px rgba(30, 75, 160, 0.18);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--line);
   }
   .field [aria-invalid='true'] {
     border-color: var(--danger) !important;
-    background: #fffafa;
   }
   .select {
     position: relative;
   }
   .select :global(svg) {
     position: absolute;
-    right: 1rem;
+    right: 0.9rem;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--steel-500);
+    color: var(--ink-3);
     pointer-events: none;
   }
   .select select {
-    padding-right: 2.75rem;
+    padding-right: 2.5rem;
   }
   .field__hint {
-    font-size: 0.8125rem;
-    color: var(--steel-500);
+    font-size: var(--step--1);
+    color: var(--ink-3);
   }
   .field__error {
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: var(--step--1);
     color: var(--danger);
   }
   .field__error:empty {
     display: none;
   }
   .field--check {
-    grid-template-columns: auto 1fr;
-    column-gap: 0.85rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
     align-items: start;
   }
   .field--check input {
     width: 20px;
     height: 20px;
-    margin-top: 0.15rem;
-    accent-color: var(--navy-900);
+    margin-top: 0.2rem;
+    accent-color: var(--ink);
   }
   .field--check label {
     font-weight: 400;
-    color: var(--steel-700);
-    line-height: 1.55;
+    color: var(--ink-2);
   }
   .field--check label a {
     text-decoration: underline;
-    color: var(--navy-900);
+    text-underline-offset: 0.2em;
   }
   .field--check .field__error {
     grid-column: 2;
@@ -310,64 +295,40 @@ const options = [
     height: 1px;
     overflow: hidden;
   }
-  .cform__actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .cform__actions .btn[disabled] {
-    opacity: 0.65;
-    cursor: progress;
-  }
-
   .cform__status:focus {
     outline: none;
   }
   .cform :global(.status) {
-    display: flex;
-    gap: 1rem;
-    padding: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
     border: 1px solid;
-  }
-  .cform :global(.status > svg) {
-    flex: none;
+    border-radius: var(--radius);
   }
   .cform :global(.status h3) {
-    font-size: 1.15rem;
-    margin-bottom: 0.4rem;
+    font-size: var(--step-0);
+    font-weight: 500;
   }
   .cform :global(.status p) {
     font-size: 0.9375rem;
-    color: var(--steel-700);
+    color: var(--ink-2);
   }
   .cform :global(.status--success) {
-    border-color: #b7dfc6;
-    background: #f1faf4;
-  }
-  .cform :global(.status--success > svg) {
-    color: var(--success);
+    border-color: var(--success);
+    background: var(--success-bg);
   }
   .cform :global(.status--error) {
-    border-color: #f3c1bd;
-    background: #fdf3f2;
-  }
-  .cform :global(.status--error > svg) {
-    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--danger-bg);
   }
   .cform :global(.status--notice) {
-    border-color: #f0d9a8;
-    background: #fdf8ec;
-  }
-  .cform :global(.status--notice > svg) {
-    color: #a86a00;
+    border-color: var(--notice-line);
+    background: var(--notice-bg);
   }
   .cform :global(.status__actions) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1rem;
-  }
-  .cform :global(.status .link-arrow) {
     margin-top: 0.75rem;
   }
 </style>
@@ -570,7 +531,7 @@ const options = [
         showStatus('tpl-error', data);
       } finally {
         submitBtn.disabled = false;
-        submitLabel.textContent = 'Submit Enquiry';
+        submitLabel.textContent = 'Send enquiry';
       }
     });
   }

@@ -1,57 +1,20 @@
 ---
-import { Image } from 'astro:assets';
-import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import Close from '../components/Close.astro';
 import { services } from '../data/services';
 import { industries } from '../data/industries';
-import { site } from '../config/site';
 
-import heroFleet from '../assets/photos/fleet-dusk.jpg';
-import heroAdt from '../assets/photos/adt-haul.jpg';
-import heroMine from '../assets/photos/open-pit-mine.jpg';
-import supervision from '../assets/photos/site-supervision.jpg';
-import haulTruck from '../assets/photos/haul-truck-coal.jpg';
-import badge from '../assets/brand/logo-badge.png';
-
-const heroSlides = [
-  { src: heroFleet, alt: 'Line of haulage trucks with headlights on at dusk', pos: 'center 55%' },
-  { src: heroAdt, alt: 'Articulated dump trucks hauling material on a site road', pos: 'center 60%' },
-  { src: heroMine, alt: 'Open-pit mine with haul trucks and excavators', pos: 'center' },
-];
+import heroImg from '../assets/photos/adt-haul.jpg';
+import bandImg from '../assets/photos/open-pit-mine.jpg';
 
 const reasons = [
-  {
-    icon: 'layers',
-    title: 'Integrated service offering',
-    text: 'Logistics, plant hire, maintenance and construction from one contractor, with one point of contact and one line of accountability.',
-  },
-  {
-    icon: 'sliders-horizontal',
-    title: 'Flexible operational model',
-    text: 'Engagements scaled to the work, from a single load or machine to ongoing contracts. Our own resources are combined with vetted partners where that serves the client best.',
-  },
-  {
-    icon: 'shield-check',
-    title: 'Commitment to safety',
-    text: 'Safety comes first on every site and every route. We plan work to protect people, equipment and the communities we operate in.',
-  },
-  {
-    icon: 'clock',
-    title: 'Reliable service delivery',
-    text: 'Clear scopes, realistic schedules and consistent communication, so clients know what to expect and when.',
-  },
-  {
-    icon: 'handshake',
-    title: 'Client-focused approach',
-    text: 'We take time to understand each client’s operation, constraints and standards, and shape our service around them.',
-  },
-  {
-    icon: 'flag',
-    title: 'Black-owned South African enterprise',
-    text: 'A proudly South African, black-owned business committed to local job creation and skills development.',
-  },
+  { title: 'One contractor', text: 'Logistics, plant, maintenance and construction under one contract and one point of contact.' },
+  { title: 'Flexible', text: 'From a single load or machine to an ongoing contract, with vetted partners where that serves you best.' },
+  { title: 'Safety first', text: 'Work is planned to protect people, equipment and the communities around every site and route.' },
+  { title: 'Reliable', text: 'Clear scopes, realistic schedules and early word when something changes.' },
+  { title: 'Built around the client', text: 'We learn how your operation runs and fit our service to it.' },
+  { title: 'Black-owned and South African', text: 'Committed to local jobs and skills development.' },
 ];
 ---
 
@@ -60,163 +23,60 @@ const reasons = [
   title="MNB Projects (Pty) Ltd | Logistics, Plant Hire, Maintenance & Construction in South Africa"
   description="MNB Projects is a South African integrated services company providing reliable logistics and transport, plant hire, maintenance and construction solutions for industry and infrastructure."
 >
-  <!-- ===================== HERO ===================== -->
-  <section class="hero on-dark" aria-labelledby="hero-title">
-    <div class="hero__slides" aria-hidden="true">
-      {
-        heroSlides.map((s, i) => (
-          <div class:list={['hero__slide', `hero__slide--${i + 1}`]}>
-            <Photo
-              src={s.src}
-              alt=""
-              widths={[640, 960, 1280, 1600, 1920]}
-              sizes="100vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'low'}
-              style={`object-position:${s.pos}`}
-            />
-          </div>
-        ))
-      }
-    </div>
-
-    <div class="container hero__inner">
-      <div class="hero__copy">
-        <span class="eyebrow hero__eyebrow">Logistics · Plant Hire · Maintenance · Construction</span>
-        <h1 id="hero-title">
-          Delivering Integrated Solutions. <span>Building Lasting Partnerships.</span>
-        </h1>
-        <p class="lead">
-          MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
-          Africa’s industrial and infrastructure development.
-        </p>
-        <div class="btn-row">
-          <a href="/services/" class="btn">Explore Our Services <Icon name="arrow-right" /></a>
-          <a href="/contact/" class="btn btn--ghost-light">Contact Us</a>
-        </div>
-      </div>
-
-      <aside class="hero__card" aria-label="Company profile">
-        <Image src={badge} alt="MNB Projects logo" width={150} densities={[1, 2]} loading="eager" class="hero__logo" />
-        <dl>
-          <div>
-            <dt>Registered name</dt>
-            <dd>{site.legalName}</dd>
-          </div>
-          <div>
-            <dt>Established</dt>
-            <dd>{site.established}</dd>
-          </div>
-          <div>
-            <dt>Ownership</dt>
-            <dd>Black-owned · South Africa</dd>
-          </div>
-        </dl>
-      </aside>
-    </div>
-
-    <div class="hero__divisions">
-      <div class="container">
-        <ul role="list">
-          {
-            services.map((s) => (
-              <li>
-                <a href={`/services/${s.slug}/`}>
-                  <span class="hero__num">{s.number}</span>
-                  <span class="hero__div-title">{s.title}</span>
-                  <Icon name="arrow-up-right" size={18} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== INTRO ===================== -->
-  <section class="section intro" aria-labelledby="intro-title">
+  <section class="hero">
     <div class="container">
-      <div class="split split--wide-left split--top">
-        <div class="intro__head" data-reveal>
-          <span class="eyebrow">Who we are</span>
-          <h2 id="intro-title">One accountable partner for logistics, equipment, maintenance and construction.</h2>
-        </div>
-        <div class="prose" data-reveal style="--d:1">
+      <div class="hero__text">
+        <h1 data-enter>Delivering Integrated Solutions.<br /> Building Lasting Partnerships.</h1>
+        <div class="hero__side" data-enter="2">
           <p class="lead">
-            MNB Projects (Pty) Ltd is a South African integrated services company with four complementary divisions:
-            Logistics &amp; Transport, Plant Hire, Maintenance and Construction.
+            MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
+            Africa’s industrial and infrastructure development.
           </p>
-          <p>
-            Our value proposition is simple. Clients work with one reliable contractor for their logistics, equipment,
-            maintenance and construction needs instead of coordinating several service providers. That means fewer
-            interfaces, clearer accountability and work that is planned as a whole.
-          </p>
-          <a href="/about/" class="link-arrow">About MNB Projects <Icon name="arrow-right" /></a>
+          <div class="actions">
+            <a href="/services/" class="btn">Explore our services</a>
+            <a href="/contact/" class="btn btn--quiet">Contact us</a>
+          </div>
         </div>
       </div>
-
-      <ul role="list" class="facts" data-reveal>
-        <li>
-          <span class="facts__k">04</span>
-          <span class="facts__v">Complementary service divisions</span>
-        </li>
-        <li>
-          <span class="facts__k">01</span>
-          <span class="facts__v">Point of contact and accountability</span>
-        </li>
-        <li>
-          <span class="facts__k">2026</span>
-          <span class="facts__v">Established in April 2026</span>
-        </li>
-        <li>
-          <span class="facts__k">ZA</span>
-          <span class="facts__v">Black-owned South African enterprise</span>
-        </li>
-      </ul>
+      <div class="photo r-wide hero__photo" data-enter="3">
+        <Photo
+          src={heroImg}
+          alt="Two articulated dump trucks hauling earth along a site road"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1296px) 1200px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          style="object-position: center 58%"
+        />
+      </div>
     </div>
   </section>
 
-  <!-- ===================== SERVICES ===================== -->
-  <section class="section section--alt services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div data-reveal>
-          <span class="eyebrow">Our services</span>
-          <h2 id="services-title">Four divisions. One integrated service.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:1">
-          Each division operates in its own right and is planned to work alongside the others, so a single project can
-          draw on transport, equipment, maintenance and construction without extra coordination.
-        </p>
-      </div>
+  <section class="section">
+    <div class="container grid-12">
+      <p class="statement span-8 start-5">
+        One contractor for haulage, equipment, maintenance and construction. You deal with one team and one contract
+        instead of coordinating several providers.
+      </p>
+      <p class="span-8 start-5"><a href="/about/" class="link">About the company</a></p>
+    </div>
+  </section>
 
-      <ul role="list" class="svc-grid">
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="services-title">What we do</h2>
+      </div>
+      <ul role="list" class="services">
         {
-          services.map((s, i) => (
-            <li data-reveal style={`--d:${i}`}>
-              <a href={`/services/${s.slug}/`} class="svc-card">
-                <div class="svc-card__media media media--zoom">
-                  <Photo
-                    src={s.card.src}
-                    alt={s.card.alt}
-                    widths={[400, 640, 900]}
-                    sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  />
+          services.map((s) => (
+            <li>
+              <a href={`/services/${s.slug}/`}>
+                <div class="photo r-land">
+                  <Photo src={s.card.src} alt={s.card.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 600px, 100vw" />
                 </div>
-                <div class="svc-card__body">
-                  <div class="svc-card__top">
-                    <span class="svc-card__num">{s.number}</span>
-                    <span class="icon-tile">
-                      <Icon name={s.icon} />
-                    </span>
-                  </div>
-                  <h3>{s.title}</h3>
-                  <p>{s.summary}</p>
-                  <span class="link-arrow">
-                    Explore division <Icon name="arrow-right" />
-                  </span>
-                </div>
+                <h3>{s.title}</h3>
+                <p>{s.tagline}</p>
               </a>
             </li>
           ))
@@ -225,73 +85,13 @@ const reasons = [
     </div>
   </section>
 
-  <!-- ===================== INTEGRATED MODEL ===================== -->
-  <section class="section section--dark model" aria-labelledby="model-title">
-    <div class="container split split--wide-right">
-      <div class="model__copy" data-reveal>
-        <span class="eyebrow">The integrated model</span>
-        <h2 id="model-title">Fewer contractors. Clearer accountability. Better coordinated work.</h2>
-        <p class="lead">
-          Many projects need trucks, machines, maintenance teams and construction crews to work together. When each
-          comes from a different provider, the client carries the coordination risk. MNB Projects brings these services
-          under one contract.
-        </p>
-        <ul class="checklist">
-          <li>A single contract and point of contact for multiple services</li>
-          <li>Transport, plant and site work scheduled together</li>
-          <li>Consistent safety and quality standards across activities</li>
-          <li>Less procurement and administration for the client</li>
-        </ul>
-      </div>
-
-      <div class="hub" data-reveal style="--d:1" role="img" aria-label="Diagram: your project connects to MNB Projects, which coordinates logistics, plant hire, maintenance and construction">
-        <div class="hub__project">
-          <Icon name="target" size={20} /> Your project
-        </div>
-        <div class="hub__ring">
-          <div class="hub__core">
-            <span>MNB Projects</span>
-            <small>Single point of accountability</small>
-          </div>
-          {
-            services.map((s, i) => (
-              <div class:list={['hub__node', `hub__node--${i + 1}`]}>
-                <Icon name={s.icon} size={22} />
-                <span>{s.shortTitle}</span>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== WHY CHOOSE ===================== -->
-  <section class="section why" aria-labelledby="why-title">
-    <div class="container why__grid">
-      <div class="why__aside">
-        <div data-reveal>
-          <span class="eyebrow">Why choose MNB Projects</span>
-          <h2 id="why-title">Built around reliability, safety and partnership.</h2>
-        </div>
-        <div class="why__img framed" data-reveal style="--d:1">
-          <div class="media ratio-4x3">
-            <Photo
-              src={supervision}
-              alt="Site supervisor overseeing excavation work"
-              widths={[480, 800, 1200]}
-              sizes="(min-width: 960px) 40vw, 100vw"
-            />
-          </div>
-        </div>
-      </div>
-      <ul role="list" class="why__list">
+  <section class="section" aria-labelledby="why-title">
+    <div class="container grid-12">
+      <h2 id="why-title" class="span-4">Why work with MNB Projects</h2>
+      <ul class="rows rows--split span-8">
         {
-          reasons.map((r, i) => (
-            <li data-reveal style={`--d:${i % 2}`}>
-              <span class="icon-tile">
-                <Icon name={r.icon} />
-              </span>
+          reasons.map((r) => (
+            <li>
               <h3>{r.title}</h3>
               <p>{r.text}</p>
             </li>
@@ -301,43 +101,24 @@ const reasons = [
     </div>
   </section>
 
-  <!-- ===================== INDUSTRIES ===================== -->
-  <section class="section section--alt industries" aria-labelledby="ind-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div data-reveal>
-          <span class="eyebrow">Industries we serve</span>
-          <h2 id="ind-title">Supporting the sectors that build and power South Africa.</h2>
-        </div>
-        <div data-reveal style="--d:1">
-          <p class="lead">
-            Our services are designed for organisations with demanding operational, safety and compliance requirements.
-          </p>
-          <p style="margin-top:1.25rem">
-            <a href="/industries/" class="link-arrow">How we support each industry <Icon name="arrow-right" /></a>
-          </p>
-        </div>
-      </div>
+  <div class="photo bleed" role="img" aria-label="Open-pit mine with haul trucks and excavators on the benches">
+    <Photo src={bandImg} alt="" widths={[800, 1280, 1920]} sizes="100vw" />
+  </div>
 
-      <ul role="list" class="ind-grid">
+  <section class="section" aria-labelledby="industries-title">
+    <div class="container grid-12">
+      <div class="span-4">
+        <h2 id="industries-title">Who we work with</h2>
+        <p class="muted industries__more"><a href="/industries/" class="link">How we support each sector</a></p>
+      </div>
+      <ul class="rows rows--split span-8">
         {
-          industries.map((ind, i) => (
-            <li data-reveal style={`--d:${i}`}>
-              <a href={`/industries/#${ind.id}`} class="ind-card">
-                <div class="media media--zoom ind-card__media">
-                  <Photo
-                    src={ind.id === 'mining' ? haulTruck : ind.image.src}
-                    alt={ind.id === 'mining' ? 'Haul truck working at a coal stockpile' : ind.image.alt}
-                    widths={[360, 600, 900]}
-                    sizes="(min-width: 1100px) 20vw, (min-width: 640px) 50vw, 100vw"
-                  />
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__num">0{i + 1}</span>
-                  <h3>{ind.title}</h3>
-                  <p>{ind.summary}</p>
-                </div>
-              </a>
+          industries.map((i) => (
+            <li>
+              <h3>
+                <a href={`/industries/#${i.id}`}>{i.title}</a>
+              </h3>
+              <p>{i.summary}</p>
             </li>
           ))
         }
@@ -345,671 +126,66 @@ const reasons = [
     </div>
   </section>
 
-  <CtaBand />
+  <Close />
 </BaseLayout>
 
 <style>
-  /* ---------- Hero ---------- */
   .hero {
-    position: relative;
-    isolation: isolate;
-    min-height: max(680px, 100svh);
+    padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);
+  }
+  .hero__text {
     display: grid;
-    grid-template-rows: 1fr auto;
-    padding-top: calc(var(--header-h) + 1rem);
-    overflow: hidden;
-    background: var(--navy-950);
+    gap: 2rem;
   }
-  .hero__slides {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-  .hero__slide {
-    position: absolute;
-    inset: 0;
-  }
-  .hero__slide :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .hero__slides::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgba(5, 14, 27, 0.94) 0%, rgba(5, 14, 27, 0.78) 38%, rgba(5, 14, 27, 0.35) 75%, rgba(5, 14, 27, 0.25) 100%),
-      linear-gradient(0deg, rgba(5, 14, 27, 0.9) 0%, rgba(5, 14, 27, 0) 40%);
-  }
-  .hero__slide--2,
-  .hero__slide--3 {
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__slide :global(img) {
-      animation: kenburns 21s linear infinite;
-    }
-    .hero__slide--2 {
-      animation: slide-cycle 21s 6s infinite;
-    }
-    .hero__slide--3 {
-      animation: slide-cycle 21s 13s infinite;
-    }
-    .hero__slide--2 :global(img) {
-      animation-delay: 6s;
-    }
-    .hero__slide--3 :global(img) {
-      animation-delay: 13s;
-    }
-  }
-  @keyframes slide-cycle {
-    0% {
-      opacity: 0;
-    }
-    7% {
-      opacity: 1;
-    }
-    33.3% {
-      opacity: 1;
-    }
-    40% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes kenburns {
-    0% {
-      transform: scale(1.02);
-    }
-    50% {
-      transform: scale(1.08);
-    }
-    100% {
-      transform: scale(1.02);
-    }
-  }
-
-  .hero__inner {
-    display: grid;
-    align-items: center;
-    gap: 3rem;
-    padding-block: 2rem 3.5rem;
-  }
-  @media (min-width: 1100px) {
-    .hero__inner {
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 5rem;
-    }
-  }
-  .hero__copy {
-    display: grid;
-    gap: 1.6rem;
-    justify-items: start;
-    animation: rise 1.1s var(--ease-out) both;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__copy,
-    .hero__card {
-      animation: none !important;
+  @media (min-width: 1000px) {
+    .hero__text {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+      align-items: end;
     }
   }
   .hero h1 {
-    font-size: clamp(2.5rem, 1.4rem + 3.7vw, 4.6rem);
-    max-width: 17ch;
-    line-height: 1.02;
-    font-stretch: 88%;
+    max-width: 16ch;
   }
-  .hero h1 span {
-    display: block;
-    color: var(--steel-300);
-    font-weight: 500;
-  }
-  .hero .lead {
-    max-width: 54ch;
-    color: #c9d0d8;
-  }
-  .hero__eyebrow {
-    letter-spacing: 0.16em;
-  }
-
-  .hero__card {
-    display: none;
-    animation: rise 1.1s 0.25s var(--ease-out) both;
-  }
-  @media (min-width: 1100px) {
-    .hero__card {
-      display: grid;
-      gap: 1.75rem;
-      justify-items: center;
-      padding: 2.25rem 2rem 2rem;
-      background: rgba(10, 26, 48, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-    }
-  }
-  .hero__logo {
-    width: 150px;
-    height: auto;
-    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.35));
-  }
-  .hero__card dl {
+  .hero__side {
     display: grid;
-    gap: 1rem;
-    width: 100%;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .hero__card dt {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--steel-400);
-  }
-  .hero__card dd {
-    margin: 0.2rem 0 0;
-    color: var(--white);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .hero__divisions {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(5, 14, 27, 0.35);
-    backdrop-filter: blur(6px);
-  }
-  .hero__divisions ul {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 900px) {
-    .hero__divisions ul {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .hero__divisions li {
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .hero__divisions li:first-child,
-  .hero__divisions li:nth-child(3) {
-    border-left: 0;
-  }
-  @media (min-width: 900px) {
-    .hero__divisions li:nth-child(3) {
-      border-left: 1px solid rgba(255, 255, 255, 0.1);
-    }
-  }
-  .hero__divisions a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 1.6rem 1.25rem;
-    color: var(--white);
-    transition: background-color 0.3s var(--ease);
-  }
-  .hero__divisions li:first-child a {
-    padding-left: 0;
-  }
-  .hero__divisions a::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -1px;
-    height: 2px;
-    background: var(--red-600);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s var(--ease);
-  }
-  .hero__divisions a:hover::before {
-    transform: scaleX(1);
-  }
-  .hero__divisions a :global(svg) {
-    margin-left: auto;
-    color: var(--steel-400);
-    transition: transform 0.3s var(--ease), color 0.3s;
-  }
-  .hero__divisions a:hover :global(svg) {
-    color: var(--white);
-    transform: translate(2px, -2px);
-  }
-  .hero__num {
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #ff6b70;
-  }
-  .hero__div-title {
-    font-family: var(--font-display);
-    font-weight: 650;
-    font-size: 1rem;
-    line-height: 1.2;
-  }
-  @media (max-width: 899px) {
-    .hero__divisions li:nth-child(n + 3) {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .hero__divisions li:nth-child(odd) a {
-      padding-left: 0;
-    }
-    .hero__divisions a {
-      padding: 1.15rem 1rem;
-    }
-  }
-
-  /* ---------- Intro ---------- */
-  .intro__head {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .intro__head h2 {
-    max-width: 18ch;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: clamp(3.5rem, 3rem + 3vw, 6rem);
-    border-top: 1px solid var(--steel-200);
-  }
-  @media (min-width: 900px) {
-    .facts {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .facts li {
-    display: grid;
-    gap: 0.5rem;
-    padding: 2rem 1.5rem 0 0;
-  }
-  .facts__k {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 1.6rem + 2vw, 3.25rem);
-    font-weight: 700;
-    font-stretch: 85%;
-    line-height: 1;
-    color: var(--navy-900);
-  }
-  .facts__k::after {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-left: 0.4rem;
-    background: var(--red-600);
-    transform: rotate(45deg) translateY(-4px);
-  }
-  .facts__v {
-    max-width: 22ch;
-    font-size: var(--fs-sm);
-    color: var(--steel-600);
-  }
-
-  /* ---------- Services ---------- */
-  .svc-grid {
-    display: grid;
-    gap: 1.25rem;
-  }
-  @media (min-width: 640px) {
-    .svc-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .svc-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .svc-grid > li {
-    display: flex;
-  }
-  .svc-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: var(--white);
-    border: 1px solid var(--steel-200);
-    transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease), border-color 0.4s;
-  }
-  .svc-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
-    border-color: transparent;
-  }
-  .svc-card__media {
-    aspect-ratio: 4 / 3.3;
-  }
-  .svc-card__body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    flex: 1;
-    padding: 1.75rem 1.6rem 1.6rem;
-  }
-  .svc-card__body::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 3px;
-    width: 100%;
-    background: var(--red-600);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.45s var(--ease);
-  }
-  .svc-card:hover .svc-card__body::before {
-    transform: scaleX(1);
-  }
-  .svc-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: -3.3rem;
-  }
-  .svc-card__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    color: var(--white);
-    background: var(--navy-900);
-    padding: 0.45rem 0.6rem;
-    letter-spacing: 0.08em;
-  }
-  .svc-card .icon-tile {
-    border-color: var(--white);
-    box-shadow: var(--shadow-sm);
-  }
-  .svc-card:hover .icon-tile {
-    background: var(--navy-900);
-    color: var(--white);
-    border-color: var(--navy-900);
-  }
-  .svc-card h3 {
-    font-size: 1.375rem;
-  }
-  .svc-card p {
-    color: var(--steel-600);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    flex: 1;
-  }
-
-  /* ---------- Integrated model hub ---------- */
-  .model {
-    position: relative;
-    overflow: hidden;
-  }
-  .model::before {
-    content: '';
-    position: absolute;
-    right: -10%;
-    top: 50%;
-    width: 900px;
-    height: 900px;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    transform: translateY(-50%) rotate(45deg);
-    pointer-events: none;
-  }
-  .model__copy {
-    display: grid;
-    gap: 1.5rem;
-  }
-  .model__copy h2 {
-    max-width: 18ch;
-  }
-  .model__copy .checklist {
-    margin-top: 0.5rem;
-  }
-  .hub {
-    display: grid;
-    justify-items: center;
     gap: 1.75rem;
   }
-  .hub__project {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 1.1rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    font-weight: 650;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--white);
-    position: relative;
-  }
-  .hub__project::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 1px;
-    height: 1.75rem;
-    background: linear-gradient(var(--steel-400), var(--red-600));
-  }
-  .hub__ring {
-    position: relative;
-    width: min(100%, 460px);
-    aspect-ratio: 1;
-  }
-  .hub__ring::before {
-    /* the diamond frame */
-    content: '';
-    position: absolute;
-    inset: 14.6%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    outline: 1px solid rgba(255, 255, 255, 0.08);
-    outline-offset: 10px;
-    transform: rotate(45deg);
-  }
-  .hub__core {
-    position: absolute;
-    inset: 32%;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    gap: 0.35rem;
-    background: var(--white);
-    box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.6);
-  }
-  .hub__core span {
-    font-family: var(--font-display);
-    font-weight: 750;
-    font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.2rem);
-    color: var(--navy-900);
-    line-height: 1.1;
-  }
-  .hub__core small {
-    font-size: 0.6875rem;
-    line-height: 1.35;
-    color: var(--steel-600);
-    padding-inline: 0.5rem;
-  }
-  .hub__core::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: 32px;
-    height: 3px;
-    background: var(--red-600);
-    transform: translateX(-50%);
-  }
-  .hub__node {
-    position: absolute;
-    display: grid;
-    justify-items: center;
-    gap: 0.45rem;
-    width: 30%;
-    padding: 0.9rem 0.4rem;
-    background: var(--navy-800);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.85rem);
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    text-align: center;
-    transition: border-color 0.3s, background-color 0.3s;
-  }
-  .hub__node :global(svg) {
-    color: #ff6b70;
-  }
-  .hub__node:hover {
-    border-color: var(--red-600);
-    background: var(--navy-700);
-  }
-  .hub__node--1 {
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -8%);
-  }
-  .hub__node--2 {
-    right: 0;
-    top: 50%;
-    transform: translate(8%, -50%);
-  }
-  .hub__node--3 {
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 8%);
-  }
-  .hub__node--4 {
-    left: 0;
-    top: 50%;
-    transform: translate(-8%, -50%);
+  .hero__photo {
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
   }
 
-  /* ---------- Why ---------- */
-  .why__grid {
+  .services {
     display: grid;
-    gap: clamp(3rem, 2rem + 3vw, 5rem);
+    gap: 3.5rem 2rem;
   }
-  @media (min-width: 1000px) {
-    .why__grid {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      align-items: start;
-    }
-    .why__aside {
-      position: sticky;
-      top: calc(var(--header-h) + 2rem);
+  @media (min-width: 760px) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  .why__aside {
+  .services a {
     display: grid;
-    gap: 3rem;
+    gap: 0.5rem;
   }
-  .why__aside > div:first-child {
-    display: grid;
-    gap: 1.25rem;
+  .services .photo {
+    margin-bottom: 1rem;
   }
-  .why__img {
-    margin-right: 1.25rem;
+  .services p {
+    color: var(--ink-2);
   }
-  .why__list {
-    display: grid;
-    gap: 0;
-  }
-  @media (min-width: 640px) {
-    .why__list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .why__list li {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-    padding: 2.25rem 2rem 2.25rem 0;
-    border-top: 1px solid var(--steel-200);
-  }
-  @media (min-width: 640px) {
-    .why__list li:nth-child(even) {
-      padding-left: 2rem;
-      padding-right: 0;
-      border-left: 1px solid var(--steel-200);
-    }
-  }
-  .why__list h3 {
-    font-size: 1.25rem;
-  }
-  .why__list p {
-    color: var(--steel-600);
-    font-size: 0.9375rem;
-  }
-  .why__list li:hover .icon-tile {
-    background: var(--red-600);
-    border-color: var(--red-600);
-    color: var(--white);
+  .services a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
-  /* ---------- Industries ---------- */
-  .ind-grid {
-    display: grid;
-    gap: 1.25rem;
+  .rows h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
-  @media (min-width: 640px) {
-    .ind-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .ind-grid {
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
-  .ind-grid > li {
-    display: flex;
-  }
-  .ind-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: var(--white);
-    border-bottom: 3px solid transparent;
-    transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
-  }
-  .ind-card:hover {
-    border-color: var(--red-600);
-    box-shadow: var(--shadow-md);
-  }
-  .ind-card__media {
-    aspect-ratio: 4 / 4.4;
-  }
-  @media (max-width: 1099px) {
-    .ind-card__media {
-      aspect-ratio: 16 / 10;
-    }
-  }
-  .ind-card__body {
-    display: grid;
-    gap: 0.6rem;
-    padding: 1.4rem 1.4rem 1.6rem;
-  }
-  .ind-card__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.75rem;
-    color: var(--red-600);
-  }
-  .ind-card h3 {
-    font-size: 1.125rem;
-  }
-  .ind-card p {
-    font-size: 0.875rem;
-    color: var(--steel-600);
-    line-height: 1.55;
+  .industries__more {
+    margin-top: 1.25rem;
   }
 </style>

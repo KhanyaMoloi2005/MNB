@@ -1,0 +1,59 @@
+---
+import Photo from './Photo.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  position?: string;
+}
+const { title, lead, image, imageAlt = '', position = 'center' } = Astro.props;
+---
+
+<section class="intro page-intro">
+  <div class="container">
+    <div class="intro__text">
+      <h1 data-enter>{title}</h1>
+      {lead && <p class="lead" data-enter="2">{lead}</p>}
+      <slot />
+    </div>
+    {
+      image && (
+        <div class="photo r-wide intro__photo" data-enter="3">
+          <Photo
+            src={image}
+            alt={imageAlt}
+            widths={[640, 960, 1280, 1600, 1920]}
+            sizes="(min-width: 1296px) 1200px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            style={`object-position:${position}`}
+          />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .intro {
+    padding-top: clamp(3.5rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--section);
+  }
+  .intro__text {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 52rem;
+  }
+  .intro__text h1 {
+    max-width: 18ch;
+  }
+  .intro__text .lead {
+    max-width: 40rem;
+  }
+  .intro__photo {
+    margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+</style>

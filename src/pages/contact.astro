@@ -1,281 +1,127 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
+import PageIntro from '../components/PageIntro.astro';
 import Placeholder from '../components/Placeholder.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site, telLink, mailLink, whatsappLink } from '../config/site';
-import heroImg from '../assets/photos/side-tippers.jpg';
 
 const c = site.contact;
 const wa = whatsappLink();
 ---
 
 <BaseLayout
-  title="Contact Us — Project Enquiries & Quotations"
+  title="Contact Us: Project Enquiries & Quotations"
   description="Contact MNB Projects for project enquiries, quotations and partnership opportunities in logistics and transport, plant hire, maintenance and construction."
 >
-  <PageHero
-    eyebrow="Contact us"
-    title="Let’s discuss your project."
-    lead="Send us your enquiry for quotations, project support or partnership opportunities. Tell us what you need and we will respond with a considered proposal."
-    image={heroImg}
-    position="center 40%"
-    crumbs={[{ label: 'Contact' }]}
+  <PageIntro
+    title="Tell us about your project"
+    lead="Quotations, project enquiries and partnership requests. Include the scope, the site and the timeline, and we will come back to you."
   />
 
-  <section class="section contact" aria-label="Contact form and details">
-    <div class="container contact__grid">
-      <div class="contact__form" data-reveal>
-        <span class="eyebrow">Enquiry form</span>
-        <h2>Request a quotation or send an enquiry</h2>
+  <section class="section contact" aria-label="Enquiry form and contact details">
+    <div class="container grid-12">
+      <div class="span-7">
         <ContactForm />
       </div>
 
-      <aside class="contact__details on-dark" data-reveal style="--d:1" aria-labelledby="details-title">
-        <h2 id="details-title">Contact details</h2>
-        <ul role="list" class="details">
-          <li>
-            <span class="details__icon"><Icon name="mail" size={20} /></span>
-            <div>
-              <span class="details__label">Email</span>
-              {c.email ? <a href={mailLink()!}>{c.email}</a> : <Placeholder label="Company email address to be confirmed" />}
-            </div>
-          </li>
-          <li>
-            <span class="details__icon"><Icon name="phone" size={20} /></span>
-            <div>
-              <span class="details__label">Telephone</span>
-              {c.phone ? <a href={telLink()!}>{c.phone}</a> : <Placeholder label="Telephone number to be confirmed" />}
-            </div>
-          </li>
-          <li>
-            <span class="details__icon"><Icon name="whatsapp" size={20} /></span>
-            <div>
-              <span class="details__label">WhatsApp</span>
+      <aside class="span-4 start-9 details" aria-labelledby="details-title">
+        <h2 id="details-title" class="label">Contact details</h2>
+        <dl>
+          <div>
+            <dt>Email</dt>
+            <dd>{c.email ? <a class="link" href={mailLink()!}>{c.email}</a> : <Placeholder label="To be confirmed" />}</dd>
+          </div>
+          <div>
+            <dt>Telephone</dt>
+            <dd>{c.phone ? <a class="link" href={telLink()!}>{c.phone}</a> : <Placeholder label="To be confirmed" />}</dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
               {
                 wa ? (
-                  <a href={wa} target="_blank" rel="noopener noreferrer">
-                    Chat with us on WhatsApp
+                  <a class="link" href={wa} target="_blank" rel="noopener noreferrer">
+                    Message us
                   </a>
                 ) : (
-                  <Placeholder label="WhatsApp number to be confirmed" />
+                  <Placeholder label="To be confirmed" />
                 )
               }
-            </div>
-          </li>
-          <li>
-            <span class="details__icon"><Icon name="map-pin" size={20} /></span>
-            <div>
-              <span class="details__label">Physical address</span>
-              {
-                c.address ? (
-                  <address>
-                    {c.address.map((l) => (
-                      <>
-                        {l}
-                        <br />
-                      </>
-                    ))}
-                  </address>
-                ) : (
-                  <Placeholder label="Physical address to be confirmed" />
-                )
-              }
-            </div>
-          </li>
-          <li>
-            <span class="details__icon"><Icon name="route" size={20} /></span>
-            <div>
-              <span class="details__label">Operating locations</span>
-              {c.operatingLocations ? <span>{c.operatingLocations.join(' · ')}</span> : <Placeholder label="Operating regions to be confirmed" />}
-            </div>
-          </li>
-          <li>
-            <span class="details__icon"><Icon name="clock" size={20} /></span>
-            <div>
-              <span class="details__label">Office hours</span>
-              {c.hours ? <span>{c.hours}</span> : <Placeholder label="Office hours to be confirmed" />}
-            </div>
-          </li>
-        </ul>
-
-        <div class="tips">
-          <h3>Helpful details to include</h3>
-          <ul class="checklist">
-            <li>Service(s) required and scope of work</li>
-            <li>Site location and access conditions</li>
-            <li>Quantities, equipment types or material volumes</li>
-            <li>Start date and expected duration</li>
-          </ul>
-        </div>
+            </dd>
+          </div>
+          <div>
+            <dt>Address</dt>
+            <dd>{c.address ? c.address.map((l) => <span class="line">{l}</span>) : <Placeholder label="To be confirmed" />}</dd>
+          </div>
+          <div>
+            <dt>Areas we work in</dt>
+            <dd>{c.operatingLocations ? c.operatingLocations.join(', ') : <Placeholder label="To be confirmed" />}</dd>
+          </div>
+          <div>
+            <dt>Office hours</dt>
+            <dd>{c.hours ?? <Placeholder label="To be confirmed" />}</dd>
+          </div>
+        </dl>
       </aside>
     </div>
   </section>
 
-  <section class="map-wrap" aria-labelledby="map-title">
-    <h2 id="map-title" class="sr-only">Location map</h2>
-    {
-      site.mapEmbedUrl ? (
+  {
+    site.mapEmbedUrl && (
+      <section aria-label="Map">
         <iframe
+          class="map"
           src={site.mapEmbedUrl}
           title="Map showing the location of MNB Projects"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen
         />
-      ) : (
-        <div class="map-placeholder">
-          <div class="map-placeholder__grid" aria-hidden="true" />
-          <div class="map-placeholder__card">
-            <Icon name="map-pin" size={28} />
-            <h3>Map coming soon</h3>
-            <p>A Google Map will be shown here once the company’s physical address has been confirmed.</p>
-          </div>
-        </div>
-      )
-    }
-  </section>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .contact__grid {
-    display: grid;
-    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
-    align-items: start;
+  .contact {
+    padding-top: 0;
   }
-  @media (min-width: 1000px) {
-    .contact__grid {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    }
+  .details h2.label {
+    text-wrap: balance;
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
   }
-  .contact__form {
-    display: grid;
-    gap: 1.25rem;
+  .details dl {
+    border-top: 1px solid var(--line);
   }
-  .contact__form h2 {
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
-    margin-bottom: 0.5rem;
+  .details dl > div {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
   }
-  .contact__details {
-    display: grid;
-    gap: 2rem;
-    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
-    border-top: 3px solid var(--red-600);
+  .details dt {
+    font-size: var(--step--1);
+    color: var(--ink-3);
   }
-  @media (min-width: 1000px) {
-    .contact__details {
-      position: sticky;
-      top: calc(var(--header-h) + 1.5rem);
-    }
+  .details dd {
+    margin-top: 0.15rem;
   }
-  .contact__details h2 {
-    font-size: 1.5rem;
-  }
-  .details {
-    display: grid;
-    gap: 1.35rem;
-  }
-  .details li {
-    display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 1rem;
-    align-items: start;
-  }
-  .details__icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #ff6b70;
-  }
-  .details__label {
+  .line {
     display: block;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--steel-400);
-    margin-bottom: 0.2rem;
   }
-  .details a,
-  .details span:not(.details__label):not(.placeholder),
-  .details address {
-    color: var(--white);
-    font-style: normal;
-  }
-  .details a:hover {
-    text-decoration: underline;
-  }
-  .details .placeholder {
-    font-size: 0.9rem;
-  }
-  .tips {
-    display: grid;
-    gap: 1rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  .tips h3 {
-    font-size: 1.05rem;
-  }
-  .tips .checklist {
-    font-size: 0.9rem;
-    gap: 0.6rem;
-  }
-
-  .map-wrap iframe {
+  .map {
     display: block;
     width: 100%;
     height: 460px;
     border: 0;
-    filter: grayscale(0.4);
   }
-  .map-placeholder {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 420px;
-    background: var(--steel-100);
-    overflow: hidden;
-  }
-  .map-placeholder__grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--steel-200) 1px, transparent 1px),
-      linear-gradient(90deg, var(--steel-200) 1px, transparent 1px),
-      linear-gradient(35deg, transparent 49.6%, var(--steel-300) 49.6% 50.4%, transparent 50.4%),
-      linear-gradient(-20deg, transparent 49.7%, var(--steel-300) 49.7% 50.3%, transparent 50.3%);
-    background-size:
-      48px 48px,
-      48px 48px,
-      100% 100%,
-      100% 100%;
-    opacity: 0.8;
-  }
-  .map-placeholder__card {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 0.75rem;
-    max-width: 380px;
-    margin: 1rem;
-    padding: 2rem;
-    text-align: center;
-    background: var(--white);
-    box-shadow: var(--shadow-md);
-    border-top: 3px solid var(--red-600);
-  }
-  .map-placeholder__card :global(svg) {
-    color: var(--red-600);
-  }
-  .map-placeholder__card h3 {
-    font-size: 1.25rem;
-  }
-  .map-placeholder__card p {
-    font-size: 0.9375rem;
-    color: var(--steel-600);
+  @media (min-width: 900px) {
+    .details {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
   }
 </style>

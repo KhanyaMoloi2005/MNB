@@ -6,6 +6,7 @@ import truckFleetDay from '../assets/photos/truck-fleet-day.jpg';
 import truckNight from '../assets/photos/truck-night.jpg';
 import truckHighway from '../assets/photos/truck-highway.jpg';
 import adtHaul from '../assets/photos/adt-haul.jpg';
+import adtLowbed from '../assets/photos/adt-lowbed.jpg';
 import excavatorLowbed from '../assets/photos/excavator-lowbed.jpg';
 import loaderStockpile from '../assets/photos/loader-stockpile.jpg';
 import haulTruckCoal from '../assets/photos/haul-truck-coal.jpg';
@@ -55,7 +56,7 @@ export const services: Service[] = [
     shortTitle: 'Logistics',
     icon: 'truck',
     tagline: 'Bulk haulage and materials transport, planned around your operation.',
-    headline: 'Moving materials safely, efficiently and on schedule.',
+    headline: 'Moving materials safely, efficiently and on schedule',
     summary:
       'Bulk haulage of aggregates, coal, chrome, sand, stone and building materials, with flatbed, tipper and site-to-site transport.',
     intro: [
@@ -102,7 +103,7 @@ export const services: Service[] = [
       },
     ],
     industries: ['mining', 'infrastructure', 'industrial'],
-    seoTitle: 'Logistics & Transport — Bulk Haulage & Materials Transport',
+    seoTitle: 'Logistics & Transport: Bulk Haulage & Materials Transport',
     seoDescription:
       'Bulk haulage of aggregates, coal, chrome, sand, stone and building materials. Flatbed and tipper transport, site-to-site, mine-to-port and siding transport with load tracking and reporting.',
   },
@@ -113,7 +114,7 @@ export const services: Service[] = [
     shortTitle: 'Plant Hire',
     icon: 'excavator',
     tagline: 'Earthmoving and site equipment, wet or dry, short-term or long-term.',
-    headline: 'The right equipment on site when you need it.',
+    headline: 'The right equipment on site when you need it',
     summary:
       'TLBs, excavators, graders, rollers, front-end loaders, tipper trucks and water carts on wet or dry hire, short-term or long-term.',
     intro: [
@@ -121,7 +122,7 @@ export const services: Service[] = [
       'Hire can be arranged with or without operators, for a single task or for a longer period. Each arrangement is agreed in writing up front, so both parties know what is covered: operators, fuel, servicing and time on site.',
     ],
     hero: { src: adtHaul, alt: 'Articulated dump trucks hauling material along a site road' },
-    card: { src: adtHaul, alt: 'Articulated dump trucks working on an earthworks site' },
+    card: { src: adtLowbed, alt: 'Articulated dump truck loaded on a low-bed trailer' },
     gallery: [
       { src: excavatorLowbed, alt: 'Excavator loaded on a low-bed trailer for transport to site' },
       { src: loaderStockpile, alt: 'Front-end loader working at a stockpile' },
@@ -137,7 +138,7 @@ export const services: Service[] = [
       { title: 'Water carts', text: 'Water carts for dust suppression, compaction moisture and site water supply.', icon: 'droplets' },
     ],
     industries: ['mining', 'infrastructure', 'government', 'property'],
-    seoTitle: 'Plant Hire — Wet & Dry Hire of Earthmoving Equipment',
+    seoTitle: 'Plant Hire: Wet & Dry Hire of Earthmoving Equipment',
     seoDescription:
       'Wet and dry plant hire of TLBs, excavators, graders, rollers, front-end loaders, tipper trucks and water carts, on short-term or long-term arrangements.',
   },
@@ -148,7 +149,7 @@ export const services: Service[] = [
     shortTitle: 'Maintenance',
     icon: 'wrench',
     tagline: 'Keeping facilities, sites and roads safe, functional and compliant.',
-    headline: 'Protecting the value and performance of your assets.',
+    headline: 'Protecting the value and performance of your assets',
     summary:
       'Facility and building maintenance, roofing, painting, plumbing, electrical coordination, paving, fencing, and road and site maintenance.',
     intro: [
@@ -156,11 +157,11 @@ export const services: Service[] = [
       'We handle one-off repairs and longer planned maintenance contracts. One point of contact coordinates the trades involved, from roofing and plumbing to grading and drainage, and reports on the work done.',
     ],
     hero: { src: electrical, alt: 'Technician in a hard hat working on an electrical installation' },
-    card: { src: roofing, alt: 'Maintenance worker inspecting a roof' },
+    card: { src: electrical, alt: 'Technician in a hard hat working on an electrical installation' },
     gallery: [
       { src: roofing, alt: 'Roof inspection and repair on a building' },
-      { src: electrical, alt: 'Electrical maintenance being carried out on a distribution board' },
       { src: siteSupervision, alt: 'Supervisor overseeing excavation work on site' },
+      { src: electrical, alt: 'Electrical maintenance being carried out on a distribution board' },
     ],
     capabilities: [
       { title: 'Facility & building maintenance', text: 'General upkeep and repair of commercial, industrial and public buildings.', icon: 'building-2' },
@@ -174,7 +175,7 @@ export const services: Service[] = [
       { title: 'Planned maintenance contracts', text: 'Scheduled maintenance programmes with agreed scopes, frequencies and reporting.', icon: 'clipboard-list' },
     ],
     industries: ['government', 'property', 'industrial', 'mining'],
-    seoTitle: 'Maintenance — Facility, Building, Road & Site Maintenance',
+    seoTitle: 'Maintenance: Facility, Building, Road & Site Maintenance',
     seoDescription:
       'Facility and building maintenance, roofing, painting, plumbing, electrical coordination, paving, fencing, road and site maintenance, grading, pothole repairs, drainage clearing and planned maintenance contracts.',
   },
@@ -185,7 +186,7 @@ export const services: Service[] = [
     shortTitle: 'Construction',
     icon: 'hard-hat',
     tagline: 'Civil works and building construction, delivered safely and to specification.',
-    headline: 'Civil and building works with one accountable contractor.',
+    headline: 'Civil and building works with one accountable contractor',
     summary:
       'Civil engineering works, access roads, hardstands, stormwater, bulk earthworks, small bridges and culverts, and building construction and refurbishment.',
     intro: [
@@ -210,7 +211,7 @@ export const services: Service[] = [
       { title: 'Building refurbishments', text: 'Renovating, upgrading and refurbishing existing buildings and facilities.', icon: 'hammer' },
     ],
     industries: ['infrastructure', 'government', 'property', 'mining', 'industrial'],
-    seoTitle: 'Construction — Civil Engineering Works & Building Construction',
+    seoTitle: 'Construction: Civil Engineering Works & Building Construction',
     seoDescription:
       'Civil engineering works, access roads, hardstands, stormwater infrastructure, bulk earthworks, small bridges and culverts, commercial, industrial and residential construction, and building refurbishments.',
   },

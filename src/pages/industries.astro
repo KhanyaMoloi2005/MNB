@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
-import Icon from '../components/Icon.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Close from '../components/Close.astro';
 import { industries } from '../data/industries';
 import { services } from '../data/services';
 import heroImg from '../assets/photos/haul-truck-coal.jpg';
@@ -13,56 +12,30 @@ const svc = (slug: string) => services.find((s) => s.slug === slug)!;
 
 <BaseLayout
   title="Industries We Serve"
-  description="MNB Projects supports mining, infrastructure and civil engineering, government and municipalities, property development, and industrial and commercial clients with integrated logistics, plant hire, maintenance and construction services."
+  description="MNB Projects supports mining, infrastructure and civil engineering, government and municipalities, property development, and industrial and commercial clients with integrated logistics, plant hire, maintenance and construction."
 >
-  <PageHero
-    eyebrow="Industries"
-    title="Serving the sectors that build and power South Africa."
-    lead="How our integrated logistics, plant hire, maintenance and construction services support each of the industries we work with."
+  <PageIntro
+    title="Who we work with"
+    lead="Mines, civil contractors, municipalities, developers and industrial operators. Here is how our services fit each one."
     image={heroImg}
-    position="center 60%"
-    crumbs={[{ label: 'Industries' }]}
+    imageAlt="Articulated haul truck working at a coal stockpile"
+    position="center 22%"
   />
-
-  <section class="section section--tight" aria-label="Industry index">
-    <div class="container">
-      <ul role="list" class="ind-index">
-        {
-          industries.map((ind, i) => (
-            <li data-reveal style={`--d:${i}`}>
-              <a href={`#${ind.id}`}>
-                <Icon name={ind.icon} size={26} />
-                <span>{ind.title}</span>
-                <Icon name="arrow-down" size={18} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
 
   {
     industries.map((ind, i) => (
-      <section id={ind.id} class:list={['industry', { 'section--alt': i % 2 === 0 }]} aria-labelledby={`${ind.id}-title`}>
-        <div class:list={['container industry__grid', { 'is-flipped': i % 2 === 1 }]}>
-          <div class="industry__media media ratio-4x3" data-reveal>
-            <Photo src={ind.image.src} alt={ind.image.alt} sizes="(min-width: 960px) 45vw, 100vw" widths={[480, 800, 1200, 1600]} />
-            <span class="industry__badge">
-              <Icon name={ind.icon} size={22} />
-            </span>
+      <section id={ind.id} class="industry" aria-labelledby={`${ind.id}-title`}>
+        <div class:list={['container grid-12', { flip: i % 2 === 1 }]}>
+          <div class="photo r-four span-6 industry__photo">
+            <Photo src={ind.image.src} alt={ind.image.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 600px, 100vw" />
           </div>
-          <div class="industry__body" data-reveal style="--d:1">
-            <span class="eyebrow">Industry 0{i + 1}</span>
+          <div class="span-5 start-8 industry__text">
             <h2 id={`${ind.id}-title`}>{ind.title}</h2>
-            <p class="lead">{ind.summary}</p>
-            <p class="industry__text">{ind.body}</p>
-            <h3 class="industry__h">How MNB Projects supports {ind.shortTitle.toLowerCase().replace('&', 'and')}</h3>
-            <ul role="list" class="support">
+            <p>{ind.body}</p>
+            <ul class="rows">
               {ind.support.map((sp) => (
                 <li>
-                  <a href={`/services/${sp.service}/`} class="support__svc">
-                    <Icon name={svc(sp.service).icon} size={18} />
+                  <a href={`/services/${sp.service}/`} class="link">
                     {svc(sp.service).title}
                   </a>
                   <p>{sp.text}</p>
@@ -75,139 +48,44 @@ const svc = (slug: string) => services.find((s) => s.slug === slug)!;
     ))
   }
 
-  <CtaBand
-    eyebrow="Your sector, our services"
-    title="Tell us about your operation and we will propose the right mix of services."
-  />
+  <Close title="Tell us how your operation runs" />
 </BaseLayout>
 
 <style>
-  .ind-index {
-    display: grid;
-    gap: 0.75rem;
-  }
-  @media (min-width: 640px) {
-    .ind-index {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .ind-index {
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
-  .ind-index a {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.9rem;
-    height: 100%;
-    padding: 1.25rem 1.25rem;
-    border: 1px solid var(--steel-200);
-    font-family: var(--font-display);
-    font-weight: 650;
-    line-height: 1.25;
-    color: var(--navy-900);
-    transition: border-color 0.25s, background-color 0.25s, color 0.25s;
-  }
-  .ind-index a > :global(svg:first-child) {
-    color: var(--red-600);
-  }
-  .ind-index a > :global(svg:last-child) {
-    color: var(--steel-400);
-  }
-  .ind-index a:hover {
-    border-color: var(--navy-900);
-    background: var(--navy-900);
-    color: var(--white);
-  }
-
   .industry {
-    padding-block: var(--section);
+    padding-bottom: var(--section);
   }
-  .industry__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, 2rem + 3vw, 5.5rem);
-    align-items: start;
-  }
-  @media (min-width: 960px) {
-    .industry__grid {
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  @media (min-width: 900px) {
+    .flip .industry__photo {
+      grid-column: 7 / span 6;
+      grid-row: 1;
     }
-    .industry__grid.is-flipped {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    .flip .industry__text {
+      grid-column: 1 / span 5;
+      grid-row: 1;
     }
-    .industry__grid.is-flipped .industry__media {
-      order: 2;
-    }
-    .industry__media {
+    .industry__photo {
       position: sticky;
       top: calc(var(--header-h) + 2rem);
+      align-self: start;
     }
-  }
-  .industry__badge {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    background: var(--red-600);
-    color: var(--white);
-  }
-  .industry__body {
-    display: grid;
-    gap: 1.25rem;
   }
   .industry__text {
-    color: var(--steel-700);
-  }
-  .industry__h {
-    margin-top: 1rem;
-    font-size: 0.8125rem;
-    font-weight: 650;
-    font-stretch: 110%;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--steel-600);
-  }
-  .support {
     display: grid;
-    border-top: 1px solid var(--steel-200);
+    gap: 1.25rem;
+    align-content: start;
   }
-  .support li {
-    display: grid;
-    gap: 0.4rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--steel-200);
+  .industry__text > p {
+    color: var(--ink-2);
   }
-  @media (min-width: 640px) {
-    .support li {
-      grid-template-columns: 220px 1fr;
-      gap: 1.5rem;
-    }
+  .industry__text .rows {
+    margin-top: 0.75rem;
   }
-  .support__svc {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    align-self: start;
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--navy-900);
-    transition: color 0.2s;
+  .industry__text .rows li {
+    padding-block: 1rem;
   }
-  .support__svc :global(svg) {
-    color: var(--red-600);
-    flex: none;
-  }
-  .support__svc:hover {
-    color: var(--red-600);
-  }
-  .support p {
+  .industry__text .rows p {
+    margin-top: 0.25rem;
     font-size: 0.9375rem;
-    color: var(--steel-600);
   }
 </style>

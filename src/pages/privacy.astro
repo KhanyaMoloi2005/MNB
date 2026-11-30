@@ -1,19 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PageIntro from '../components/PageIntro.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { site } from '../config/site';
-import heroImg from '../assets/photos/truck-night.jpg';
 ---
 
 <BaseLayout
   title="Privacy Notice"
   description="How MNB Projects (Pty) Ltd collects and uses personal information submitted through this website, in line with the Protection of Personal Information Act (POPIA)."
 >
-  <PageHero title="Privacy notice" image={heroImg} crumbs={[{ label: 'Privacy notice' }]} />
+  <PageIntro title="Privacy notice" />
 
   <section class="section">
-    <div class="container container--narrow prose privacy">
+    <div class="container privacy">
       <Placeholder block label="Draft notice: to be reviewed and approved by the company before publication, including the Information Officer details below." />
 
       <p class="lead">
@@ -55,9 +54,22 @@ import heroImg from '../assets/photos/truck-night.jpg';
 </BaseLayout>
 
 <style>
+  .section {
+    padding-top: 0;
+  }
+  .privacy {
+    max-width: calc(46rem + var(--gutter) * 2);
+    margin-inline: 0;
+  }
+  .privacy > * + * {
+    margin-top: 1.1rem;
+  }
   .privacy h2 {
-    font-size: 1.5rem;
-    margin-top: 2.5rem;
+    font-size: var(--step-2);
+    margin-top: 2.75rem;
+  }
+  .privacy p {
+    color: var(--ink-2);
   }
   .privacy .placeholder-block {
     margin-bottom: 2rem;

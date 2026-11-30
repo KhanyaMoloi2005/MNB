@@ -6,54 +6,39 @@ const items = [
   { key: 'linkedin', label: 'LinkedIn', href: site.social.linkedin },
   { key: 'facebook', label: 'Facebook', href: site.social.facebook },
   { key: 'instagram', label: 'Instagram', href: site.social.instagram },
-  { key: 'x', label: 'X (Twitter)', href: site.social.x },
+  { key: 'x', label: 'X', href: site.social.x },
 ] as const;
+const live = items.filter((i) => i.href);
 ---
 
-<ul class="social" role="list">
-  {
-    items.map((i) =>
-      i.href ? (
+{
+  live.length > 0 && (
+    <ul class="social" role="list">
+      {live.map((i) => (
         <li>
-          <a href={i.href} target="_blank" rel="noopener noreferrer" class="social__link" aria-label={`MNB Projects on ${i.label}`}>
-            <Icon name={i.key} size={17} />
+          <a href={i.href!} target="_blank" rel="noopener noreferrer" aria-label={`MNB Projects on ${i.label}`}>
+            <Icon name={i.key} size={18} />
           </a>
         </li>
-      ) : (
-        <li>
-          <span class="social__link is-pending" title={`${i.label} — link to be added`} aria-label={`${i.label} profile link to be added`} role="img">
-            <Icon name={i.key} size={17} />
-          </span>
-        </li>
-      ),
-    )
-  }
-</ul>
+      ))}
+    </ul>
+  )
+}
 
 <style>
   .social {
     display: flex;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
+    gap: 1rem;
+    color: var(--ink-3);
   }
-  .social__link {
+  .social a {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--steel-300);
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    width: 44px;
+    height: 44px;
+    transition: color 160ms var(--ease);
   }
-  a.social__link:hover {
-    background: var(--red-600);
-    border-color: var(--red-600);
-    color: var(--white);
-  }
-  .social__link.is-pending {
-    opacity: 0.45;
-    border-style: dashed;
-    cursor: default;
+  .social a:hover {
+    color: var(--ink);
   }
 </style>
