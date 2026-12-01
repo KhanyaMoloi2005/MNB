@@ -39,15 +39,6 @@ const reasons = [
         <a href="/services/" class="btn">Explore our services</a>
         <a href="/contact/" class="btn btn--quiet">Contact us</a>
       </div>
-      <ul role="list" class="hero__chips" data-enter="3" aria-label="Our services">
-        {
-          services.map((s) => (
-            <li>
-              <a href={`/services/${s.slug}/`}>{s.title}</a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
     <div class="hero__media">
       <div class="photo hero__photo">
@@ -60,9 +51,6 @@ const reasons = [
           fetchpriority="high"
           style="object-position: 62% center"
         />
-      </div>
-      <div class="photo hero__inset">
-        <Photo src={fleetImg} alt="Haulage trucks lined up at dusk with headlights on" widths={[320, 480]} sizes="240px" loading="eager" style="object-position: 70% center" />
       </div>
     </div>
   </section>
@@ -165,7 +153,7 @@ const reasons = [
 </BaseLayout>
 
 <style>
-  /* Hero: text on the left, the photograph running to the right edge, a second photograph set into its corner */
+  /* Hero: text on the left, the photograph running to the right edge */
   .hero {
     display: grid;
     grid-template-columns:
@@ -178,7 +166,7 @@ const reasons = [
     align-self: center;
     display: grid;
     gap: 1.6rem;
-    padding: 3rem 4.5rem 3rem 0;
+    padding: 3rem 3.5rem 3rem 0;
   }
   .hero__title {
     font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.375rem);
@@ -198,31 +186,6 @@ const reasons = [
   .hero .lead {
     max-width: 34rem;
   }
-  .hero__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-  }
-  .hero__chips a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0.35rem 0.9rem;
-    font-size: var(--step--1);
-    color: var(--ink-2);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--pill);
-    transition:
-      background-color 200ms var(--ease),
-      color 200ms var(--ease),
-      border-color 200ms var(--ease);
-  }
-  .hero__chips a:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
   .hero__media {
     grid-column: 3 / 5;
     position: relative;
@@ -231,15 +194,6 @@ const reasons = [
     position: absolute;
     inset: 0;
   }
-  .hero__inset {
-    position: absolute;
-    left: -3rem;
-    bottom: 2.5rem;
-    width: clamp(140px, 13vw, 220px);
-    aspect-ratio: 4 / 5;
-    outline: 8px solid var(--paper);
-  }
-
   @media (max-width: 999px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
@@ -253,12 +207,9 @@ const reasons = [
       grid-column: 1;
       aspect-ratio: 4 / 3;
     }
-    .hero__inset {
-      display: none;
-    }
   }
 
-  /* On load: the two lines rise, the photograph uncovers from the right, the inset settles last */
+  /* On load: the two lines rise and the photograph uncovers from the right */
   @media (prefers-reduced-motion: no-preference) {
     .hero__line > span {
       animation: line-up 900ms var(--ease) both;
@@ -268,12 +219,6 @@ const reasons = [
     }
     .hero__photo {
       animation: uncover-right 1300ms 100ms var(--ease) both;
-    }
-    .hero__photo :global(img) {
-      animation: settle 1800ms 100ms var(--ease) both;
-    }
-    .hero__inset {
-      animation: inset-in 900ms 750ms var(--ease) both;
     }
   }
   @keyframes line-up {
@@ -287,17 +232,6 @@ const reasons = [
     }
     to {
       clip-path: inset(0 0 0 0);
-    }
-  }
-  @keyframes settle {
-    from {
-      transform: scale(1.1);
-    }
-  }
-  @keyframes inset-in {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
     }
   }
 

@@ -84,15 +84,15 @@ const orgSchema = {
       // and under reduced motion; each element animates once.
       const textSel = [
         '.head', '.big-statement', '.statement', '.grid-12 > h2', '.grid-12 > div > h2',
-        '.rows > li', '.division__text', '.industry__text', '.pair > div', '.close__inner > *',
-        '.details', '.index__item', '.vm', '.form-title',
+        '.rows', '.division__text', '.industry__text', '.pair', '.close__inner',
+        '.details', '.index__list', '.vm', '.form-title',
       ].join(',');
       const photoSel = '.photo';
       const skip = (el: Element) => el.closest('[data-enter], [data-no-reveal]');
 
       const items: HTMLElement[] = [];
       document.querySelectorAll<HTMLElement>(textSel).forEach((el) => {
-        if (!skip(el)) {
+        if (!skip(el) && !el.parentElement?.closest('[data-reveal]')) {
           el.dataset.reveal = '';
           items.push(el);
         }
