@@ -1,13 +1,14 @@
-/* Hallmark · v2.0.0 · redesign: full · deal: manual · theme: custom (by request: simple, white space, photographs lead) · genre: editorial · shape: photo-led company site · posture: restrained · surface: absolute · hero: stacked, headline then the photograph full width · nav: edge-aligned, logo, five links, one action · footer: quiet columns on a pale ground · signature: the client's own haulage photographs, shown big with no overlay · fonts: IBM Plex Sans (one family) */
+/* Hallmark · v2.0.0 · redesign: full · deal: manual · theme: custom (by request: simple, white space, photographs lead) · genre: editorial · shape: photo-led company site · posture: restrained · surface: absolute · hero: stacked, headline then the photograph full width · nav: edge-aligned, logo, five links, one action · footer: quiet columns on a pale ground · signature: the client's own haulage photographs, shown big with no overlay · fonts: Albert Sans (one family) · buttons: pills with an arrow that passes through on hover */
 /* critique: the old build hid the photographs under navy washes and buried them in eyebrows, numbered badges, icon tiles and a diagram; this one is white space, one typeface, one red, and pictures at full strength. */
 
 /* Skills applied: Impeccable (craft floor), Hallmark (floor + fonts), Unslop (tokens, passes), Taste (house rules). */
 
 :root {
   /* Neutral ramp: warm grey, from dust and steel */
-  --paper: #fdfdfb;
-  --paper-2: #f6f5f2;
-  --paper-3: #ecebe6;
+  --paper: #f4f3ef;
+  --paper-2: #ebe9e3;
+  --paper-3: #e1dfd8;
+  --field: #fbfaf8;
   --ink: #17191c;
   --ink-2: #4b4f55;
   --ink-3: #6c7076;
@@ -34,20 +35,21 @@
   --disabled-bg: #e4e3de;
   --disabled-ink: #5d6066;
 
-  --font: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --font: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
 
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  --step-3: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
-  --step-4: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --step-4: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
 
   --container: 1200px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
   --section: clamp(5rem, 3rem + 7vw, 9rem);
   --header-h: 76px;
   --radius: 6px;
+  --pill: 999px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -256,30 +258,66 @@ p {
 
 /* ---------- Buttons and links ---------- */
 .btn {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6rem;
   min-height: 48px;
-  padding: 0.75rem 1.4rem;
-  font-size: 1rem;
-  font-weight: 500;
+  padding: 0.75rem 1.35rem 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--on-accent);
   background: var(--accent);
   border: 1px solid var(--accent);
-  border-radius: var(--radius);
+  border-radius: var(--pill);
   transition:
-    background-color 160ms var(--ease),
-    border-color 160ms var(--ease),
-    color 160ms var(--ease),
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    color 200ms var(--ease),
     transform 120ms var(--ease);
+}
+/* the arrow: on hover it slides out to the right and comes back in from the left */
+.btn::after {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    animation: arrow-pass 520ms var(--ease);
+  }
+}
+@keyframes arrow-pass {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(10px);
+    opacity: 0;
+  }
+  46% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 .btn:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .btn--quiet {
   color: var(--ink);
@@ -287,13 +325,28 @@ p {
   border-color: var(--line-strong);
 }
 .btn--quiet:hover {
-  background: var(--paper-2);
-  border-color: var(--ink-3);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 .btn--small {
   min-height: 40px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9375rem;
+  padding: 0.5rem 1rem 0.5rem 1.15rem;
+  font-size: 0.875rem;
+}
+/* the nav button: round, no arrow, a darker red sweeps across on hover */
+.btn--nav {
+  padding-inline: 1.25rem;
+  background: linear-gradient(var(--accent-hover), var(--accent-hover)) left / 0% 100% no-repeat, var(--accent);
+  transition:
+    background-size 350ms var(--ease),
+    transform 120ms var(--ease);
+}
+.btn--nav::after {
+  content: none;
+}
+.btn--nav:hover {
+  background: linear-gradient(var(--accent-hover), var(--accent-hover)) left / 100% 100% no-repeat, var(--accent);
 }
 .btn[disabled] {
   background: var(--disabled-bg);
@@ -301,22 +354,28 @@ p {
   color: var(--disabled-ink);
   cursor: not-allowed;
 }
+.btn[disabled]::after {
+  animation: none;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
+/* links: the underline draws in on hover */
 .link {
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  transition: text-decoration-color 160ms var(--ease);
+  text-decoration: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left bottom / 0% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 350ms var(--ease);
 }
 .link:hover {
-  text-decoration-color: var(--ink);
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 /* ---------- Photographs ---------- */
@@ -427,6 +486,37 @@ p {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+/* ---------- Reveal on scroll: once, gentle, only with JS and motion allowed ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 800ms var(--ease),
+      transform 800ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js [data-reveal='photo'] {
+    transform: none;
+    clip-path: inset(10% 0 0 0);
+    transition:
+      opacity 900ms var(--ease),
+      clip-path 1100ms var(--ease);
+  }
+  .js [data-reveal='photo'] img {
+    transform: scale(1.06);
+    transition: transform 1400ms var(--ease);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+  .js [data-reveal='photo'].is-in img {
+    transform: none;
   }
 }
 

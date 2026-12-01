@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/ibm-plex-sans/wght.css';
+import '@fontsource-variable/albert-sans/wght.css';
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
@@ -46,7 +46,7 @@ const orgSchema = {
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f3ef" />
     <meta name="format-detection" content="telephone=no" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -66,6 +66,9 @@ const orgSchema = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -75,6 +78,56 @@ const orgSchema = {
     </main>
     <Footer />
     <WhatsAppButton />
+
+    <script>
+      // Gentle reveal as content scrolls into view. Content is visible without JS
+      // and under reduced motion; each element animates once.
+      const textSel = [
+        '.head', '.big-statement', '.statement', '.grid-12 > h2', '.grid-12 > div > h2',
+        '.rows > li', '.division__text', '.industry__text', '.pair > div', '.close__inner > *',
+        '.details', '.index__item', '.vm', '.form-title',
+      ].join(',');
+      const photoSel = '.photo';
+      const skip = (el: Element) => el.closest('[data-enter], [data-no-reveal]');
+
+      const items: HTMLElement[] = [];
+      document.querySelectorAll<HTMLElement>(textSel).forEach((el) => {
+        if (!skip(el)) {
+          el.dataset.reveal = '';
+          items.push(el);
+        }
+      });
+      document.querySelectorAll<HTMLElement>(photoSel).forEach((el) => {
+        if (!skip(el) && !el.closest('[data-reveal]')) {
+          el.dataset.reveal = 'photo';
+          items.push(el);
+        }
+      });
+      // stagger siblings a little (at most six steps)
+      items.forEach((el) => {
+        const sibs = [...(el.parentElement?.children ?? [])].filter((c) => (c as HTMLElement).dataset.reveal !== undefined);
+        const i = Math.min(sibs.indexOf(el), 5);
+        if (i > 0) el.style.setProperty('--i', String(i));
+      });
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
 
   </body>
 </html>

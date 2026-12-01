@@ -25,30 +25,45 @@ const reasons = [
   title="MNB Projects (Pty) Ltd | Logistics, Plant Hire, Maintenance & Construction in South Africa"
   description="MNB Projects is a South African integrated services company providing reliable logistics and transport, plant hire, maintenance and construction solutions for industry and infrastructure."
 >
-  <section class="hero">
-    <div class="container hero__text">
-      <h1 data-enter>Delivering Integrated Solutions.<br /> Building Lasting Partnerships.</h1>
-      <div class="hero__side" data-enter="2">
-        <p class="lead">
-          MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
-          Africa’s industrial and infrastructure development.
-        </p>
-        <div class="actions">
-          <a href="/services/" class="btn">Explore our services</a>
-          <a href="/contact/" class="btn btn--quiet">Contact us</a>
-        </div>
+  <section class="hero" data-no-reveal>
+    <div class="hero__text">
+      <h1 class="hero__title">
+        <span class="hero__line"><span>Delivering Integrated Solutions.</span></span>
+        <span class="hero__line"><span>Building Lasting Partnerships.</span></span>
+      </h1>
+      <p class="lead" data-enter="2">
+        MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
+        Africa’s industrial and infrastructure development.
+      </p>
+      <div class="actions" data-enter="2">
+        <a href="/services/" class="btn">Explore our services</a>
+        <a href="/contact/" class="btn btn--quiet">Contact us</a>
       </div>
+      <ul role="list" class="hero__chips" data-enter="3" aria-label="Our services">
+        {
+          services.map((s) => (
+            <li>
+              <a href={`/services/${s.slug}/`}>{s.title}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <div class="photo hero__photo">
-      <Photo
-        src={heroImg}
-        alt="Two articulated dump trucks hauling earth along a site road"
-        widths={[640, 960, 1280, 1600]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        style="object-position: center 58%"
-      />
+    <div class="hero__media">
+      <div class="photo hero__photo">
+        <Photo
+          src={heroImg}
+          alt="Two articulated dump trucks hauling earth along a site road"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1000px) 55vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          style="object-position: 62% center"
+        />
+      </div>
+      <div class="photo hero__inset">
+        <Photo src={fleetImg} alt="Haulage trucks lined up at dusk with headlights on" widths={[320, 480]} sizes="240px" loading="eager" style="object-position: 70% center" />
+      </div>
     </div>
   </section>
 
@@ -84,7 +99,7 @@ const reasons = [
             ))
           }
         </ul>
-        <div class="index__stage" aria-hidden="true">
+        <div class="index__stage" aria-hidden="true" data-no-reveal>
           {
             services.map((s, i) => (
               <div class:list={['photo index__shot', { 'is-active': i === 0 }]} data-index-shot={i}>
@@ -150,43 +165,125 @@ const reasons = [
 </BaseLayout>
 
 <style>
-  /* Hero: text, then the photograph edge to edge, uncovered once on load */
+  /* Hero: text on the left, the photograph running to the right edge, a second photograph set into its corner */
   .hero {
-    padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);
+    display: grid;
+    grid-template-columns:
+      minmax(var(--gutter), 1fr) minmax(0, calc(var(--container) / 2)) minmax(0, calc(var(--container) / 2))
+      minmax(var(--gutter), 1fr);
+    min-height: clamp(580px, calc(100svh - var(--header-h)), 860px);
   }
   .hero__text {
+    grid-column: 2;
+    align-self: center;
     display: grid;
-    gap: 2rem;
+    gap: 1.6rem;
+    padding: 3rem 4.5rem 3rem 0;
   }
-  @media (min-width: 1000px) {
-    .hero__text {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 4rem;
-      align-items: end;
-    }
+  .hero__title {
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.375rem);
+    line-height: 1.05;
   }
-  .hero h1 {
-    max-width: 16ch;
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
   }
-  .hero__side {
-    display: grid;
-    gap: 1.75rem;
+  .hero__line > span {
+    display: block;
+  }
+  .hero__line:nth-child(2) {
+    color: var(--ink-3);
+  }
+  .hero .lead {
+    max-width: 34rem;
+  }
+  .hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .hero__chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.35rem 0.9rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--pill);
+    transition:
+      background-color 200ms var(--ease),
+      color 200ms var(--ease),
+      border-color 200ms var(--ease);
+  }
+  .hero__chips a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .hero__media {
+    grid-column: 3 / 5;
+    position: relative;
   }
   .hero__photo {
-    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-    height: clamp(340px, 72svh, 780px);
+    position: absolute;
+    inset: 0;
   }
+  .hero__inset {
+    position: absolute;
+    left: -3rem;
+    bottom: 2.5rem;
+    width: clamp(140px, 13vw, 220px);
+    aspect-ratio: 4 / 5;
+    outline: 8px solid var(--paper);
+  }
+
+  @media (max-width: 999px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .hero__text {
+      grid-column: 1;
+      padding: clamp(2.5rem, 1.5rem + 5vw, 4rem) var(--gutter) 2.5rem;
+    }
+    .hero__media {
+      grid-column: 1;
+      aspect-ratio: 4 / 3;
+    }
+    .hero__inset {
+      display: none;
+    }
+  }
+
+  /* On load: the two lines rise, the photograph uncovers from the right, the inset settles last */
   @media (prefers-reduced-motion: no-preference) {
+    .hero__line > span {
+      animation: line-up 900ms var(--ease) both;
+    }
+    .hero__line:nth-child(2) > span {
+      animation-delay: 120ms;
+    }
     .hero__photo {
-      animation: uncover 1100ms 150ms var(--ease) both;
+      animation: uncover-right 1300ms 100ms var(--ease) both;
     }
     .hero__photo :global(img) {
-      animation: settle 1600ms 150ms var(--ease) both;
+      animation: settle 1800ms 100ms var(--ease) both;
+    }
+    .hero__inset {
+      animation: inset-in 900ms 750ms var(--ease) both;
     }
   }
-  @keyframes uncover {
+  @keyframes line-up {
     from {
-      clip-path: inset(10% 6% 0 6%);
+      transform: translateY(105%);
+    }
+  }
+  @keyframes uncover-right {
+    from {
+      clip-path: inset(0 0 0 100%);
     }
     to {
       clip-path: inset(0 0 0 0);
@@ -194,7 +291,13 @@ const reasons = [
   }
   @keyframes settle {
     from {
-      transform: scale(1.08);
+      transform: scale(1.1);
+    }
+  }
+  @keyframes inset-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
     }
   }
 
