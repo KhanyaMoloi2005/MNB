@@ -38,9 +38,8 @@ const reasons = [
         />
       </div>
       <div class="container hero__text">
-        <h1 class="hero__title">
-          <span class="hero__line"><span>Delivering Integrated Solutions.</span></span>
-          <span class="hero__line"><span>Building Lasting Partnerships.</span></span>
+        <h1 class="hero__title" data-enter>
+          Delivering Integrated Solutions. <span>Building Lasting Partnerships.</span>
         </h1>
         <p class="lead" data-enter="2">
           MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
@@ -161,7 +160,7 @@ const reasons = [
     isolation: isolate;
     display: flex;
     align-items: flex-end;
-    min-height: clamp(560px, calc(100svh - var(--header-h) - var(--frame-gap)), 860px);
+    min-height: clamp(600px, calc(100svh - var(--header-h) - var(--frame-gap)), 1000px);
     overflow: hidden;
     border-radius: var(--frame-radius);
     background: var(--ink);
@@ -170,6 +169,7 @@ const reasons = [
     position: absolute;
     inset: 0;
     z-index: -2;
+    border-radius: 0;
   }
   .hero__photo :global(img) {
     object-position: 62% 55%;
@@ -180,31 +180,19 @@ const reasons = [
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to top, var(--scrim-strong) 0%, var(--scrim-soft) 42%, var(--scrim-none) 72%),
-      linear-gradient(to right, var(--scrim-strong) 0%, var(--scrim-soft) 36%, var(--scrim-none) 64%);
+      linear-gradient(to top, var(--scrim-strong) 0%, var(--scrim-soft) 55%, var(--scrim-none) 85%),
+      linear-gradient(to right, var(--scrim-soft) 0%, var(--scrim-soft) 30%, var(--scrim-none) 80%);
   }
   .hero__text {
     display: grid;
-    gap: 1.4rem;
-    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-  }
-  .hero__text > * {
-    max-width: 38rem;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem);
   }
   .hero__title {
-    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.375rem);
-    line-height: 1.05;
+    max-width: none;
     color: var(--on-ink);
   }
-  .hero__line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.06em;
-  }
-  .hero__line > span {
-    display: block;
-  }
-  .hero__line:nth-child(2) {
+  .hero__title span {
     color: var(--on-ink-soft);
   }
   .hero .lead {
@@ -217,7 +205,7 @@ const reasons = [
 
   @media (max-width: 640px) {
     .hero__frame {
-      min-height: min(calc(100svh - var(--header-h) - var(--frame-gap) * 2), 680px);
+      min-height: calc(100svh - var(--header-h) - var(--frame-gap) * 2);
     }
     .hero__photo :global(img) {
       object-position: 68% 50%;
@@ -225,21 +213,12 @@ const reasons = [
     .hero__frame::after {
       background: linear-gradient(to top, var(--scrim-strong) 0%, var(--scrim-strong) 45%, var(--scrim-soft) 70%, var(--scrim-none) 92%);
     }
-    .hero .lead {
-      font-size: var(--step-0);
-    }
   }
 
-  /* On load: the photograph fades up, the two lines rise */
+  /* On load: the photograph fades up, the headline rises */
   @media (prefers-reduced-motion: no-preference) {
     .hero__photo {
-      animation: photo-in 900ms var(--ease) both;
-    }
-    .hero__line > span {
-      animation: line-up 900ms 150ms var(--ease) both;
-    }
-    .hero__line:nth-child(2) > span {
-      animation-delay: 270ms;
+      animation: photo-in 1000ms var(--ease) both;
     }
   }
   @keyframes photo-in {
@@ -247,18 +226,13 @@ const reasons = [
       opacity: 0;
     }
   }
-  @keyframes line-up {
-    from {
-      transform: translateY(105%);
-    }
-  }
 
   /* Statement */
   .big-statement {
     max-width: none;
-    font-size: var(--step-3);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-m);
+    line-height: var(--lh-m);
+    letter-spacing: var(--track-m);
     color: var(--ink);
   }
   .big-statement span {
@@ -292,10 +266,10 @@ const reasons = [
     border-bottom: 1px solid var(--line);
   }
   .index__title {
-    font-size: var(--step-3);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-m);
+    font-weight: var(--w-medium);
+    line-height: var(--lh-m);
+    letter-spacing: var(--track-m);
     color: var(--ink);
   }
   .index__line {
@@ -324,11 +298,11 @@ const reasons = [
       margin-bottom: 0.6rem;
     }
     .index__title {
-      font-size: var(--step-1);
-      letter-spacing: -0.01em;
+      font-size: var(--fs-s);
+      letter-spacing: var(--track-s);
     }
     .index__line {
-      font-size: var(--step--1);
+      font-size: var(--fs-s);
     }
   }
   @media (max-width: 560px) {

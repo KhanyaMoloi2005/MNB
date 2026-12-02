@@ -153,14 +153,14 @@ const options = [
     gap: 1.75rem;
   }
   .cform__intro {
-    font-size: var(--step--1);
+    font-size: var(--fs-s);
     color: var(--ink-3);
   }
   .cform__setup {
     padding: 1rem 1.25rem;
     background: var(--paper-2);
     border-radius: var(--radius);
-    font-size: 0.9375rem;
+    font-size: var(--fs-s);
     color: var(--ink-2);
   }
   .cform__summary {
@@ -169,7 +169,7 @@ const options = [
     border-radius: var(--radius);
     background: var(--danger-bg);
     color: var(--danger);
-    font-size: 0.9375rem;
+    font-size: var(--fs-s);
   }
   .cform__summary ul {
     margin-top: 0.4rem;
@@ -196,8 +196,8 @@ const options = [
     align-content: start;
   }
   .field label {
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: var(--fs-s);
+    font-weight: var(--w-medium);
     color: var(--ink);
   }
   .req {
@@ -211,7 +211,7 @@ const options = [
     width: 100%;
     min-height: 48px;
     padding: 0.75rem 0.9rem;
-    font-size: 1rem;
+    font-size: var(--fs-s);
     background: var(--field);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
@@ -221,7 +221,6 @@ const options = [
   .field textarea {
     resize: vertical;
     min-height: 168px;
-    line-height: 1.55;
   }
   .field ::placeholder {
     color: var(--ink-3);
@@ -256,11 +255,11 @@ const options = [
     padding-right: 2.5rem;
   }
   .field__hint {
-    font-size: var(--step--1);
+    font-size: var(--fs-s);
     color: var(--ink-3);
   }
   .field__error {
-    font-size: var(--step--1);
+    font-size: var(--fs-s);
     color: var(--danger);
   }
   .field__error:empty {
@@ -278,7 +277,7 @@ const options = [
     accent-color: var(--ink);
   }
   .field--check label {
-    font-weight: 400;
+    font-weight: var(--w-regular);
     color: var(--ink-2);
   }
   .field--check label a {
@@ -306,11 +305,11 @@ const options = [
     border-radius: var(--radius);
   }
   .cform :global(.status h3) {
-    font-size: var(--step-0);
-    font-weight: 500;
+    font-size: var(--fs-s);
+    font-weight: var(--w-medium);
   }
   .cform :global(.status p) {
-    font-size: 0.9375rem;
+    font-size: var(--fs-s);
     color: var(--ink-2);
   }
   .cform :global(.status--success) {

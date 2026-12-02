@@ -80,6 +80,23 @@ const orgSchema = {
     <WhatsAppButton />
 
     <script>
+      // No lone words: join the last two words of short text blocks with a non-breaking space.
+      document
+        .querySelectorAll<HTMLElement>('h1, h2, h3, p, li, dd, dt, label, .index__title, .index__line')
+        .forEach((el) => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const nodes: Text[] = [];
+          let n: Node | null;
+          while ((n = walker.nextNode())) if ((n as Text).data.trim()) nodes.push(n as Text);
+          const last = nodes[nodes.length - 1];
+          if (!last) return;
+          const t = last.data.replace(/\s+$/, '');
+          const i = t.lastIndexOf(' ');
+          if (i > 0 && t.trim().split(/\s+/).length > 1) last.data = t.slice(0, i) + '\u00a0' + t.slice(i + 1) + last.data.slice(t.length);
+        });
+    </script>
+
+    <script>
       // Gentle reveal as content scrolls into view. Content is visible without JS
       // and under reduced motion; each element animates once.
       const textSel = [

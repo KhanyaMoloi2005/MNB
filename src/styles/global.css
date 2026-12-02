@@ -1,5 +1,6 @@
-/* Hallmark · v2.0.0 · redesign: full · deal: manual · theme: custom (by request: simple, white space, photographs lead) · genre: editorial · shape: photo-led company site · posture: restrained · surface: absolute · hero: stacked, headline then the photograph full width · nav: edge-aligned, logo, five links, one action · footer: quiet columns on a pale ground · signature: the client's own haulage photographs, shown big with no overlay · fonts: Albert Sans (one family) · buttons: pills with an arrow that passes through on hover */
+/* Hallmark · v2.0.0 · redesign: full · deal: manual · theme: custom (by request: simple, white space, photographs lead) · genre: editorial · shape: photo-led company site · posture: restrained · surface: absolute · hero: stacked, headline then the photograph full width · nav: edge-aligned, logo, five links, one action · footer: quiet columns on a pale ground · signature: the client's own haulage photographs, shown big with no overlay · fonts: Albert Sans (one family) · type: three sizes, two weights, no italics · buttons: pills with an arrow that passes through on hover */
 /* critique: the old build hid the photographs under navy washes and buried them in eyebrows, numbered badges, icon tiles and a diagram; this one is white space, one typeface, one red, and pictures at full strength. */
+/* Hallmark · waive 38iii · the grey span is the whole second sentence of the hero headline, never a single word · it keeps the client's two sentences distinct without a forced line break that would leave lone words on phones */
 
 /* Skills applied: Impeccable (craft floor), Hallmark (floor + fonts), Unslop (tokens, passes), Taste (house rules). */
 
@@ -41,16 +42,22 @@
 
   --font: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
 
-  --step--1: 0.8125rem;
-  --step-0: 1rem;
-  --step-1: 1.125rem;
-  --step-2: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --step-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --step-4: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
+  /* Type: three sizes, two weights, one family */
+  --fs-s: 1rem;
+  --fs-m: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --fs-l: clamp(2rem, 0.9rem + 4.4vw, 4.5rem);
+  --w-regular: 400;
+  --w-medium: 500;
+  --lh-s: 1.5;
+  --lh-m: 1.12;
+  --lh-l: 1;
+  --track-s: -0.011em;
+  --track-m: -0.028em;
+  --track-l: -0.04em;
 
   --container: 1200px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
-  --section: clamp(4rem, 2.5rem + 6vw, 9rem);
+  --section: clamp(5.5rem, 3rem + 9vw, 11rem);
   --header-h: 76px;
   --radius: 6px;
   --pill: 999px;
@@ -87,8 +94,10 @@ html {
 }
 body {
   font-family: var(--font);
-  font-size: var(--step-0);
-  line-height: 1.65;
+  font-size: var(--fs-s);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-s);
+  letter-spacing: var(--track-s);
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -135,52 +144,69 @@ ol[role='list'] {
   transition: none;
 }
 
-/* ---------- Type ---------- */
+/* ---------- Type: three sizes (s, m, l), two weights, no italics ---------- */
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-weight: var(--w-medium);
   color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
 h1 {
-  font-size: var(--step-4);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-l);
+  line-height: var(--lh-l);
+  letter-spacing: var(--track-l);
 }
 h2 {
-  font-size: var(--step-3);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-m);
+  line-height: var(--lh-m);
+  letter-spacing: var(--track-m);
 }
 h3 {
-  font-size: var(--step-1);
+  font-size: var(--fs-s);
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--track-s);
 }
 p {
   max-width: 64ch;
+}
+/* no lone words at the end of a line */
+p,
+li,
+dd,
+dt,
+label,
+blockquote {
   text-wrap: pretty;
 }
+strong,
+b {
+  font-weight: var(--w-medium);
+}
+em,
+i,
+cite,
+address {
+  font-style: normal;
+}
 .lead {
-  font-size: var(--step-1);
-  line-height: 1.55;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 .statement {
-  font-size: var(--step-2);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-m);
+  line-height: var(--lh-m);
+  letter-spacing: var(--track-m);
   color: var(--ink);
   max-width: 34ch;
+  text-wrap: balance;
 }
 .muted {
   color: var(--ink-3);
 }
 .label {
-  font-size: var(--step--1);
   color: var(--ink-3);
 }
 
@@ -255,7 +281,7 @@ p {
   color: var(--ink-2);
 }
 .head {
-  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
   max-width: 40rem;
 }
 .head p {
@@ -269,11 +295,11 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.75rem 1.35rem 0.75rem 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem 0.5rem 1.2rem;
+  font-size: var(--fs-s);
+  font-weight: var(--w-medium);
   line-height: 1.2;
   color: var(--on-accent);
   background: var(--accent);
@@ -288,8 +314,8 @@ p {
 /* the arrow: on hover it slides out to the right and comes back in from the left */
 .btn::after {
   content: '';
-  width: 1rem;
-  height: 1rem;
+  width: 0.875rem;
+  height: 0.875rem;
   flex: none;
   background: currentColor;
   -webkit-mask: var(--arrow) center / contain no-repeat;
@@ -337,9 +363,9 @@ p {
   color: var(--paper);
 }
 .btn--small {
-  min-height: 40px;
-  padding: 0.5rem 1rem 0.5rem 1.15rem;
-  font-size: 0.875rem;
+  min-height: 36px;
+  padding: 0.4rem 0.9rem 0.4rem 1.05rem;
+  font-size: var(--fs-s);
 }
 /* light outline button, for dark grounds and photographs */
 .btn--light {
@@ -380,14 +406,7 @@ p {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-@media (max-width: 480px) {
-  .actions {
-    flex-direction: column;
-  }
-  .actions .btn {
-    width: 100%;
-  }
-}
+
 
 /* links: the underline draws in on hover */
 .link {
@@ -450,7 +469,7 @@ p {
   border-top: 1px solid var(--line);
 }
 .rows > li {
-  padding-block: 1.5rem;
+  padding-block: 1.75rem;
   border-bottom: 1px solid var(--line);
 }
 .rows h3 {
@@ -494,7 +513,7 @@ p {
   padding: 1rem 1.25rem;
   border: 1px dashed var(--line-strong);
   color: var(--ink-3);
-  font-size: var(--step--1);
+  font-size: var(--fs-s);
 }
 
 /* ---------- Hero entrance: once, on load ---------- */
