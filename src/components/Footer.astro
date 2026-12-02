@@ -104,6 +104,20 @@ const c = site.contact;
   .footer__links a:hover {
     color: var(--ink);
   }
+  @media (max-width: 760px) {
+    .footer ul {
+      gap: 0.1rem;
+    }
+    .footer ul li {
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+    .footer ul a {
+      display: inline-block;
+      padding-block: 0.5rem;
+    }
+  }
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;

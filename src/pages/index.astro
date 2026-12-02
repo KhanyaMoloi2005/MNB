@@ -26,31 +26,30 @@ const reasons = [
   description="MNB Projects is a South African integrated services company providing reliable logistics and transport, plant hire, maintenance and construction solutions for industry and infrastructure."
 >
   <section class="hero" data-no-reveal>
-    <div class="hero__text">
-      <h1 class="hero__title">
-        <span class="hero__line"><span>Delivering Integrated Solutions.</span></span>
-        <span class="hero__line"><span>Building Lasting Partnerships.</span></span>
-      </h1>
-      <p class="lead" data-enter="2">
-        MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
-        Africa’s industrial and infrastructure development.
-      </p>
-      <div class="actions" data-enter="2">
-        <a href="/services/" class="btn">Explore our services</a>
-        <a href="/contact/" class="btn btn--quiet">Contact us</a>
-      </div>
-    </div>
-    <div class="hero__media">
+    <div class="hero__frame">
       <div class="photo hero__photo">
         <Photo
           src={heroImg}
           alt="Two articulated dump trucks hauling earth along a site road"
           widths={[640, 960, 1280, 1600]}
-          sizes="(min-width: 1000px) 55vw, 100vw"
+          sizes="100vw"
           loading="eager"
           fetchpriority="high"
-          style="object-position: 62% center"
         />
+      </div>
+      <div class="container hero__text">
+        <h1 class="hero__title">
+          <span class="hero__line"><span>Delivering Integrated Solutions.</span></span>
+          <span class="hero__line"><span>Building Lasting Partnerships.</span></span>
+        </h1>
+        <p class="lead" data-enter="2">
+          MNB Projects provides reliable logistics, plant hire, maintenance and construction solutions to support South
+          Africa’s industrial and infrastructure development.
+        </p>
+        <div class="actions" data-enter="2">
+          <a href="/services/" class="btn">Explore our services</a>
+          <a href="/contact/" class="btn btn--light">Contact us</a>
+        </div>
       </div>
     </div>
   </section>
@@ -153,24 +152,49 @@ const reasons = [
 </BaseLayout>
 
 <style>
-  /* Hero: text on the left, the photograph running to the right edge */
+  /* Hero: the photograph is the ground; the text sits on its calm lower-left corner */
   .hero {
-    display: grid;
-    grid-template-columns:
-      minmax(var(--gutter), 1fr) minmax(0, calc(var(--container) / 2)) minmax(0, calc(var(--container) / 2))
-      minmax(var(--gutter), 1fr);
-    min-height: clamp(580px, calc(100svh - var(--header-h)), 860px);
+    padding-inline: var(--frame-gap);
+  }
+  .hero__frame {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(560px, calc(100svh - var(--header-h) - var(--frame-gap)), 860px);
+    overflow: hidden;
+    border-radius: var(--frame-radius);
+    background: var(--ink);
+  }
+  .hero__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hero__photo :global(img) {
+    object-position: 62% 55%;
+  }
+  .hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--scrim-strong) 0%, var(--scrim-soft) 42%, var(--scrim-none) 72%),
+      linear-gradient(to right, var(--scrim-strong) 0%, var(--scrim-soft) 36%, var(--scrim-none) 64%);
   }
   .hero__text {
-    grid-column: 2;
-    align-self: center;
     display: grid;
-    gap: 1.6rem;
-    padding: 3rem 3.5rem 3rem 0;
+    gap: 1.4rem;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  }
+  .hero__text > * {
+    max-width: 38rem;
   }
   .hero__title {
-    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.375rem);
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.375rem);
     line-height: 1.05;
+    color: var(--on-ink);
   }
   .hero__line {
     display: block;
@@ -181,57 +205,51 @@ const reasons = [
     display: block;
   }
   .hero__line:nth-child(2) {
-    color: var(--ink-3);
+    color: var(--on-ink-soft);
   }
   .hero .lead {
+    color: var(--on-ink);
     max-width: 34rem;
   }
-  .hero__media {
-    grid-column: 3 / 5;
-    position: relative;
+  .hero :focus-visible {
+    outline-color: var(--on-ink);
   }
-  .hero__photo {
-    position: absolute;
-    inset: 0;
-  }
-  @media (max-width: 999px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
+
+  @media (max-width: 640px) {
+    .hero__frame {
+      min-height: min(calc(100svh - var(--header-h) - var(--frame-gap) * 2), 680px);
     }
-    .hero__text {
-      grid-column: 1;
-      padding: clamp(2.5rem, 1.5rem + 5vw, 4rem) var(--gutter) 2.5rem;
+    .hero__photo :global(img) {
+      object-position: 68% 50%;
     }
-    .hero__media {
-      grid-column: 1;
-      aspect-ratio: 4 / 3;
+    .hero__frame::after {
+      background: linear-gradient(to top, var(--scrim-strong) 0%, var(--scrim-strong) 45%, var(--scrim-soft) 70%, var(--scrim-none) 92%);
+    }
+    .hero .lead {
+      font-size: var(--step-0);
     }
   }
 
-  /* On load: the two lines rise and the photograph uncovers from the right */
+  /* On load: the photograph fades up, the two lines rise */
   @media (prefers-reduced-motion: no-preference) {
+    .hero__photo {
+      animation: photo-in 900ms var(--ease) both;
+    }
     .hero__line > span {
-      animation: line-up 900ms var(--ease) both;
+      animation: line-up 900ms 150ms var(--ease) both;
     }
     .hero__line:nth-child(2) > span {
-      animation-delay: 120ms;
+      animation-delay: 270ms;
     }
-    .hero__photo {
-      animation: uncover-right 1300ms 100ms var(--ease) both;
+  }
+  @keyframes photo-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes line-up {
     from {
       transform: translateY(105%);
-    }
-  }
-  @keyframes uncover-right {
-    from {
-      clip-path: inset(0 0 0 100%);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
     }
   }
 
@@ -289,6 +307,35 @@ const reasons = [
   .index__stage {
     display: none;
   }
+  @media (max-width: 999px) {
+    .index__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 1rem;
+      border-top: 0;
+    }
+    .index__item a {
+      padding-block: 0;
+      border-bottom: 0;
+      gap: 0.3rem;
+    }
+    .index__inline {
+      aspect-ratio: 1;
+      margin-bottom: 0.6rem;
+    }
+    .index__title {
+      font-size: var(--step-1);
+      letter-spacing: -0.01em;
+    }
+    .index__line {
+      font-size: var(--step--1);
+    }
+  }
+  @media (max-width: 560px) {
+    .index__line {
+      display: none;
+    }
+  }
 
   @media (min-width: 1000px) {
     .index {
@@ -341,6 +388,19 @@ const reasons = [
   }
   .mosaic > .photo {
     aspect-ratio: 4 / 3;
+  }
+  @media (max-width: 899px) {
+    .mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .mosaic__a {
+      grid-column: span 2;
+    }
+    .mosaic__b,
+    .mosaic__c {
+      aspect-ratio: 1 !important;
+    }
   }
   @media (min-width: 900px) {
     .mosaic {

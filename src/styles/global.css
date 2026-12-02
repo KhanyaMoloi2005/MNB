@@ -31,7 +31,11 @@
   --scrim: rgba(23, 25, 28, 0.04);
   --on-ink: #fdfdfb;
   --on-ink-2: #b4b7bc;
+  --on-ink-soft: #d3d5d9;
   --line-on-ink: rgba(253, 253, 251, 0.22);
+  --scrim-strong: rgba(17, 19, 22, 0.78);
+  --scrim-soft: rgba(17, 19, 22, 0.42);
+  --scrim-none: rgba(17, 19, 22, 0);
   --disabled-bg: #e4e3de;
   --disabled-ink: #5d6066;
 
@@ -46,10 +50,13 @@
 
   --container: 1200px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
-  --section: clamp(5rem, 3rem + 7vw, 9rem);
+  --section: clamp(4rem, 2.5rem + 6vw, 9rem);
   --header-h: 76px;
   --radius: 6px;
   --pill: 999px;
+  --photo-radius: 8px;
+  --frame-gap: clamp(0.5rem, 0.2rem + 1vw, 1rem);
+  --frame-radius: clamp(14px, 0.6rem + 0.8vw, 22px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -334,6 +341,17 @@ p {
   padding: 0.5rem 1rem 0.5rem 1.15rem;
   font-size: 0.875rem;
 }
+/* light outline button, for dark grounds and photographs */
+.btn--light {
+  color: var(--on-ink);
+  background: transparent;
+  border-color: var(--line-on-ink);
+}
+.btn--light:hover {
+  background: var(--on-ink);
+  border-color: var(--on-ink);
+  color: var(--ink);
+}
 /* the nav button: round, no arrow, a darker red sweeps across on hover */
 .btn--nav {
   padding-inline: 1.25rem;
@@ -362,6 +380,14 @@ p {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+  .actions .btn {
+    width: 100%;
+  }
+}
 
 /* links: the underline draws in on hover */
 .link {
@@ -383,6 +409,7 @@ p {
   position: relative;
   overflow: hidden;
   background: var(--paper-3);
+  border-radius: var(--photo-radius);
 }
 .photo picture {
   display: block;
