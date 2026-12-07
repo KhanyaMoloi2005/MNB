@@ -8,8 +8,10 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   position?: string;
+  /** show the whole photograph at its own shape instead of the wide crop */
+  full?: boolean;
 }
-const { title, lead, image, imageAlt = '', position = 'center' } = Astro.props;
+const { title, lead, image, imageAlt = '', position = 'center', full = false } = Astro.props;
 ---
 
 <section class="intro page-intro">
@@ -21,12 +23,16 @@ const { title, lead, image, imageAlt = '', position = 'center' } = Astro.props;
     </div>
     {
       image && (
-        <div class="photo r-wide intro__photo" data-enter="3">
+        <div
+          class:list={['photo intro__photo', full ? 'intro__photo--full' : 'r-wide']}
+          style={full ? `aspect-ratio: ${image.width} / ${image.height}` : undefined}
+          data-enter="3"
+        >
           <Photo
             src={image}
             alt={imageAlt}
             widths={[640, 960, 1280, 1600, 1920]}
-            sizes="(min-width: 1296px) 1200px, 100vw"
+            sizes={full ? '(min-width: 900px) 760px, 100vw' : '(min-width: 1296px) 1200px, 100vw'}
             loading="eager"
             fetchpriority="high"
             style={`object-position:${position}`}
@@ -55,5 +61,8 @@ const { title, lead, image, imageAlt = '', position = 'center' } = Astro.props;
   }
   .intro__photo {
     margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+  .intro__photo--full {
+    max-width: 760px;
   }
 </style>
