@@ -1,14 +1,26 @@
 ---
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Close from '../components/Close.astro';
 import { services } from '../data/services';
 import { industries } from '../data/industries';
 
+import { getImage } from 'astro:assets';
 import heroImg from '../assets/photos/adt-haul.jpg';
+import heroHd from '../assets/photos/adt-haul-hd.jpg';
 import mineImg from '../assets/photos/open-pit-mine.jpg';
 import fleetImg from '../assets/photos/fleet-dusk.jpg';
 import loaderImg from '../assets/photos/loader-stockpile.jpg';
+
+// Hero: the sharper photo on tablet and desktop, the original crop on phones
+const srcset = async (src: ImageMetadata, widths: number[], quality: number) =>
+  (await Promise.all(widths.map((w) => getImage({ src, width: w, format: 'webp', quality }))))
+    .map((im, i) => `${im.src} ${widths[i]}w`)
+    .join(', ');
+const heroDesktop = await srcset(heroHd, [960, 1271], 82);
+const heroMobile = await srcset(heroImg, [640, 960], 70);
+const heroFallback = await getImage({ src: heroImg, width: 960, format: 'jpg', quality: 70 });
 
 const reasons = [
   { title: 'One contractor', text: 'Logistics, plant, maintenance and construction under one contract and one point of contact.' },
@@ -28,14 +40,19 @@ const reasons = [
   <section class="hero" data-no-reveal>
     <div class="hero__frame">
       <div class="photo hero__photo">
-        <Photo
-          src={heroImg}
-          alt="Two articulated dump trucks hauling earth along a site road"
-          widths={[640, 960, 1280, 1600]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <picture>
+          <source media="(min-width: 641px)" type="image/webp" srcset={heroDesktop} sizes="100vw" />
+          <source type="image/webp" srcset={heroMobile} sizes="100vw" />
+          <img
+            src={heroFallback.src}
+            width={heroImg.width}
+            height={heroImg.height}
+            alt="Two articulated dump trucks hauling earth along a site road"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </picture>
       </div>
       <div class="container hero__text">
         <h1 class="hero__title" data-enter>
@@ -172,7 +189,7 @@ const reasons = [
     border-radius: 0;
   }
   .hero__photo :global(img) {
-    object-position: 62% 55%;
+    object-position: 62% 60%;
   }
   .hero__frame::after {
     content: '';
