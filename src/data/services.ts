@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
-import sideTippers from '../assets/photos/side-tippers.jpg';
+import sideTippers from '../assets/photos/side-tippers-hd.jpg';
 import sideTipperDetail from '../assets/photos/side-tipper-detail.jpg';
 import truckFleetDay from '../assets/photos/truck-fleet-day-hd.jpg';
 import truckNight from '../assets/photos/truck-night.jpg';
@@ -27,6 +27,8 @@ export interface Capability {
 export interface Photo {
   src: ImageMetadata;
   alt: string;
+  /** CSS object-position for wide crops */
+  position?: string;
 }
 
 export interface Service {
@@ -63,7 +65,7 @@ export const services: Service[] = [
       'Material needs to arrive on time, in the right quantity and with a clear record of every load. MNB Projects provides bulk haulage and general materials transport for mining, construction and industrial clients.',
       'We plan each assignment around the client’s loading points, site rules and delivery windows, and we keep you informed with load tracking and reporting. Where specialised equipment is needed, such as moving heavy plant, we coordinate it through trusted partner carriers so you still deal with one contractor.',
     ],
-    hero: { src: sideTippers, alt: 'Side-tipper haulage trucks parked at a materials yard' },
+    hero: { src: sideTippers, alt: 'Side-tipper haulage trucks parked at a materials yard', position: 'center 27%' },
     card: { src: sideTipperDetail, alt: 'Side-tipper trailers lined up for bulk material haulage' },
     gallery: [
       { src: truckFleetDay, alt: 'Line of truck tractors parked at a depot' },

@@ -20,7 +20,7 @@ import { services } from '../../data/services';
       <section id={s.slug} class="division" aria-labelledby={`${s.slug}-title`}>
         <div class:list={['container grid-12', { flip: i % 2 === 1 }]}>
           <a href={`/services/${s.slug}/`} class="photo r-four span-7 division__photo" tabindex="-1" aria-hidden="true">
-            <Photo src={s.hero.src} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 700px, 100vw" />
+            <Photo src={s.hero.src} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 700px, 100vw" style={s.hero.position ? `object-position:${s.hero.position}` : undefined} />
           </a>
           <div class="span-5 division__text">
             <h2 id={`${s.slug}-title`}>{s.title}</h2>
