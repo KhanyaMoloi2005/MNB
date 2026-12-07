@@ -10,8 +10,10 @@ interface Props {
   position?: string;
   /** show the whole photograph at its own shape instead of the wide crop */
   full?: boolean;
+  /** full width in a taller 3:2 frame, for near-square photographs */
+  tall?: boolean;
 }
-const { title, lead, image, imageAlt = '', position = 'center', full = false } = Astro.props;
+const { title, lead, image, imageAlt = '', position = 'center', full = false, tall = false } = Astro.props;
 ---
 
 <section class="intro page-intro">
@@ -24,7 +26,7 @@ const { title, lead, image, imageAlt = '', position = 'center', full = false } =
     {
       image && (
         <div
-          class:list={['photo intro__photo', full ? 'intro__photo--full' : 'r-wide']}
+          class:list={['photo intro__photo', full ? 'intro__photo--full' : tall ? 'r-land' : 'r-wide']}
           style={full ? `aspect-ratio: ${image.width} / ${image.height}` : undefined}
           data-enter="3"
         >
