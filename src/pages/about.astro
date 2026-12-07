@@ -120,19 +120,15 @@ const goals = [
 
   <section class="section" id="leadership" aria-labelledby="lead-title">
     <div class="container grid-12">
-      <div class="span-4">
-        <div class="portrait">
-          <span>Portrait to come</span>
-        </div>
-      </div>
-      <div class="span-7 start-6 stack">
+      <div class="span-4 stack">
         <h2 id="lead-title">{site.founder.name}</h2>
         <p class="muted">{site.founder.title}</p>
+      </div>
+      <div class="span-7 start-6 stack">
         <p class="lead">
           {site.founder.name} founded MNB Projects to give clients a single, accountable partner for logistics,
           equipment, maintenance and construction.
         </p>
-        <Placeholder block label="Biography, qualifications and experience to be supplied by the director" />
       </div>
     </div>
   </section>
@@ -189,20 +185,6 @@ const goals = [
     font-size: var(--fs-s);
     font-weight: var(--w-regular);
     color: var(--ink-3);
-  }
-  @media (max-width: 899px) {
-    .portrait {
-      max-width: 180px;
-    }
-  }
-  .portrait {
-    display: grid;
-    place-items: end start;
-    aspect-ratio: 4 / 5;
-    padding: 1.25rem;
-    background: var(--paper-2);
-    color: var(--ink-3);
-    font-size: var(--fs-s);
   }
   .details {
     border-top: 1px solid var(--line);

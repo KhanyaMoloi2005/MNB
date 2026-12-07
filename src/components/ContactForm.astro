@@ -17,16 +17,6 @@ const options = [
 <form class="cform" novalidate data-contact-form data-endpoint={endpoint} data-email={email} aria-describedby="form-intro">
   <p id="form-intro" class="cform__intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required</p>
 
-  {
-    !endpoint && (
-      <div class="cform__setup" role="note">
-        <p>
-          Online sending is still being set up. You can fill in the form; it will tell you plainly that your enquiry
-          has not been sent and give you a copy to send another way.
-        </p>
-      </div>
-    )
-  }
 
   <div class="cform__summary" data-error-summary tabindex="-1" hidden>
     <p><strong>Please correct the following:</strong></p>
@@ -131,12 +121,8 @@ const options = [
 <template id="tpl-offline">
   <div class="status status--notice">
     <div>
-      <h3>Your enquiry has not been sent.</h3>
-      <p>
-        Your details are valid, but online enquiries are not connected to an email service yet, so this message has
-        <strong>not</strong> reached MNB Projects. Copy your enquiry below and send it through another channel once
-        contact details are published.
-      </p>
+      <h3>Your enquiry has not been sent</h3>
+      <p>Online enquiries are not available yet. Copy your message so you can send it to us another way.</p>
       <div class="status__actions">
         <button type="button" class="btn btn--quiet btn--small" data-copy>
           <span data-copy-label>Copy enquiry text</span>
@@ -155,13 +141,6 @@ const options = [
   .cform__intro {
     font-size: var(--fs-s);
     color: var(--ink-3);
-  }
-  .cform__setup {
-    padding: 1rem 1.25rem;
-    background: var(--paper-2);
-    border-radius: var(--radius);
-    font-size: var(--fs-s);
-    color: var(--ink-2);
   }
   .cform__summary {
     padding: 1rem 1.25rem;
