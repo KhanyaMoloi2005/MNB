@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 import sideTippers from '../assets/photos/side-tippers.jpg';
 import sideTipperDetail from '../assets/photos/side-tipper-detail.jpg';
-import truckFleetDay from '../assets/photos/truck-fleet-day.jpg';
+import truckFleetDay from '../assets/photos/truck-fleet-day-hd.jpg';
 import truckNight from '../assets/photos/truck-night.jpg';
 import truckHighway from '../assets/photos/truck-highway.jpg';
 import adtHaul from '../assets/photos/adt-haul.jpg';
