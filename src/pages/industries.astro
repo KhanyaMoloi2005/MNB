@@ -5,7 +5,7 @@ import Photo from '../components/Photo.astro';
 import Close from '../components/Close.astro';
 import { industries } from '../data/industries';
 import { services } from '../data/services';
-import heroImg from '../assets/photos/haul-truck-coal.jpg';
+import heroImg from '../assets/photos/adt-quarry.jpg';
 
 const svc = (slug: string) => services.find((s) => s.slug === slug)!;
 ---
@@ -18,8 +18,8 @@ const svc = (slug: string) => services.find((s) => s.slug === slug)!;
     title="Who we work with"
     lead="Mines, civil contractors, municipalities, developers and industrial operators. Here is how our services fit each one."
     image={heroImg}
-    imageAlt="Articulated haul truck working at a coal stockpile"
-    position="center 22%"
+    imageAlt="Yellow articulated dump truck driving through a quarry"
+    position="center 60%"
   />
 
   {
