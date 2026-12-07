@@ -5,7 +5,7 @@ import sideTipperDetail from '../assets/photos/side-tipper-detail.jpg';
 import truckFleetDay from '../assets/photos/truck-fleet-day-hd.jpg';
 import truckNight from '../assets/photos/truck-night.jpg';
 import truckHighway from '../assets/photos/truck-highway.jpg';
-import adtHaul from '../assets/photos/adt-haul.jpg';
+import adtHaul from '../assets/photos/adt-haul-hd.jpg';
 import adtLowbed from '../assets/photos/adt-lowbed.jpg';
 import excavatorLowbed from '../assets/photos/excavator-lowbed-hd.jpg';
 import loaderStockpile from '../assets/photos/loader-stockpile.jpg';
@@ -29,6 +29,8 @@ export interface Photo {
   alt: string;
   /** CSS object-position for wide crops */
   position?: string;
+  /** use the taller 3:2 frame on the service page intro, for near-square photos */
+  tall?: boolean;
 }
 
 export interface Service {
@@ -123,7 +125,7 @@ export const services: Service[] = [
       'The right machine on site at the right time keeps a project moving. MNB Projects supplies earthmoving and site equipment for construction, civil, mining and maintenance work.',
       'Hire can be arranged with or without operators, for a single task or for a longer period. Each arrangement is agreed in writing up front, so both parties know what is covered: operators, fuel, servicing and time on site.',
     ],
-    hero: { src: adtHaul, alt: 'Articulated dump trucks hauling material along a site road' },
+    hero: { src: adtHaul, alt: 'Articulated dump trucks hauling material along a site road', position: 'center 70%', tall: true },
     card: { src: adtLowbed, alt: 'Articulated dump truck loaded on a low-bed trailer' },
     gallery: [
       { src: excavatorLowbed, alt: 'Excavator loaded on a low-bed trailer for transport to site' },

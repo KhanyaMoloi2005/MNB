@@ -72,7 +72,7 @@ const pair = pairs[service.slug];
 ---
 
 <BaseLayout title={service.seoTitle} description={service.seoDescription}>
-  <PageIntro title={service.title} lead={service.tagline} image={service.hero.src} imageAlt={service.hero.alt} position={service.hero.position ?? 'center 55%'}>
+  <PageIntro title={service.title} lead={service.tagline} image={service.hero.src} imageAlt={service.hero.alt} position={service.hero.position ?? 'center 55%'} tall={service.hero.tall}>
     <div class="actions" data-enter="2">
       <a href={`/contact/?service=${service.slug}`} class="btn">Request a quote</a>
       <a href="/services/" class="btn btn--quiet">All services</a>
