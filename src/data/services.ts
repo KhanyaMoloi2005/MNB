@@ -7,7 +7,7 @@ import truckNight from '../assets/photos/truck-night.jpg';
 import truckHighway from '../assets/photos/truck-highway.jpg';
 import adtHaul from '../assets/photos/adt-haul.jpg';
 import adtLowbed from '../assets/photos/adt-lowbed.jpg';
-import excavatorLowbed from '../assets/photos/excavator-lowbed.jpg';
+import excavatorLowbed from '../assets/photos/excavator-lowbed-hd.jpg';
 import loaderStockpile from '../assets/photos/loader-stockpile.jpg';
 import haulTruckCoal from '../assets/photos/haul-truck-coal.jpg';
 import electrical from '../assets/photos/electrical-maintenance.jpg';
